@@ -99,7 +99,7 @@ async function resolve(path,L){
   return{html:await getText(dir+'404.html'),seo:notFoundSeo(L)};
 }
 
-/* ---------- CV PDF behind a passcode: data/cv-lock.json is AES-GCM, key = PBKDF2("username:passcode"), see tools/build-cv-lock.py ---------- */
+/* ---------- CV behind a passcode (sharp page + PDF): data/cv-lock.json is AES-GCM, key = PBKDF2("username:passcode"), see tools/build-cv-lock.py ---------- */
 const CVK='jade-cv-key';
 const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function cvOpen(L,raw){
@@ -120,7 +120,9 @@ function cvLock(L){
                   :{wait:'Opening…',bad:'That username or passcode does not match. Please check and try again.',err:'The CV could not open right now. Please reload the page and try again.'};
   let unlocked=false;
   const show=async c=>{
-    const pdf=URL.createObjectURL(new Blob([await c.open(c.d.pdf)],{type:'application/pdf'}));
+    const url=(k,type)=>c.open(c.d[k]).then(b=>URL.createObjectURL(new Blob([b],{type})));
+    const [img,pdf]=await Promise.all([url('img','image/webp'),url('pdf','application/pdf')]);
+    const pic=box.querySelector('.cv-paper img');pic.src=img;pic.alt=pic.dataset.altFull;box.classList.add('open');
     dl.href=pdf;if(pv){pv.href=pdf;pv.hidden=false}unlocked=true;
   };
   const ask=()=>{msg.textContent='';btn.disabled=false;if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');form.username.focus()};
