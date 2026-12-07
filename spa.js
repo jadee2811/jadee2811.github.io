@@ -31,7 +31,7 @@ function seo(fullPath,r,R){
   canonical(url);
   document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(x=>x.remove());
   if(!r.noindex){[['en',siteUrl+path],['vi',siteUrl+'/vi'+path],['x-default',siteUrl+path]].forEach(([h,u])=>{const l=document.createElement('link');l.rel='alternate';l.hreflang=h;l.href=u;document.head.append(l)})}
-  const type=path==='/'?'WebPage':path==='/about'?'AboutPage':path==='/blog'?'Blog':path==='/contact'?'ContactPage':(path==='/work'||path==='/sitemap')?'CollectionPage':path.startsWith('/blog/')?'BlogPosting':'CreativeWork';
+  const type=path==='/'?'WebPage':path==='/about'?'AboutPage':path==='/cv'?'ProfilePage':path==='/blog'?'Blog':path==='/contact'?'ContactPage':(path==='/work'||path==='/sitemap')?'CollectionPage':path.startsWith('/blog/')?'BlogPosting':'CreativeWork';
   const node={'@type':type,'@id':url+'#page',name:r.title,url,description:r.description,image:img,inLanguage:L,author:{'@id':person['@id']},isPartOf:{'@id':siteUrl+'/#website'}};
   if(type==='BlogPosting'){node.headline=label;node.mainEntityOfPage=url;node.publisher={'@type':'Organization',name:'Jade Share',url:siteUrl+'/'}}
   const g=[person,{'@type':'WebSite','@id':siteUrl+'/#website',name:'Jade Share',url:siteUrl+'/',publisher:{'@id':person['@id']}},node];
@@ -85,7 +85,7 @@ async function article(slug,L){
   const d=(await getJSON(L==='vi'?'/data/content.vi.json':'/data/content.json')).articles[slug];if(!d)throw 0;const t=T[L];
   return{html:'<section class="article-hero"><div class="article-heading"><nav class="crumbs" aria-label="Breadcrumb"><a href="'+(L==='vi'?'/vi/blog':'/blog')+'">← Blog</a></nav><label>'+d[0]+' · '+t.field+'</label><h1>'+d[1]+'</h1><p>'+d[2]+'</p><div class="article-by">'+t.by+'</div></div><img src="/assets/blog/'+slug+'.svg" alt="'+esc(d[1])+'" loading="eager"></section><section class="article-body"><aside><b>'+t.toc+'</b><a href="#start">'+t.t1+'</a><a href="#handoff">'+t.t2+'</a><a href="#scale">'+t.t3+'</a></aside><article><p class="standfirst">'+t.stand+'</p><h2 id="start">'+t.h1+'</h2><p>'+t.p1+'</p><h2 id="handoff">'+t.h2+'</h2><p>'+t.p2+'</p><blockquote>'+t.q+'</blockquote><figure class="article-image"><img src="/assets/blog/'+slug+'-2.svg" alt="" loading="lazy"></figure><h2 id="scale">'+t.h3+'</h2><p>'+t.p3+'</p><p><a class="more" href="/blog">'+t.backblog+'</a></p></article></section>'};
 }
-const PAGES={'/':'home','/about':'about','/work':'work','/blog':'blog','/contact':'contact','/sitemap':'sitemap','/blog/operating-model':'operating-model','/blog/ai-veterinary-clinics':'ai-veterinary-clinics','/blog/sme-ai-implementation-challenges':'sme-ai-implementation-challenges','/blog/sme-affordable-ai-chatbots':'sme-affordable-ai-chatbots','/blog/sme-ai-perception-gap':'sme-ai-perception-gap','/blog/ai-manufacturing-vietnam-sea':'ai-manufacturing-vietnam-sea','/blog/revenue-ai-os':'revenue-ai-os','/blog/retail-sales-vs-profit':'retail-sales-vs-profit','/blog/revenue-vs-profit-growth':'revenue-vs-profit-growth','/blog/ai-access-to-capability':'ai-access-to-capability','/blog/sea-retail-growth-scale':'sea-retail-growth-scale','/blog/ai-consumer-electronics':'ai-consumer-electronics','/blog/ai-beauty-retail':'ai-beauty-retail','/blog/ai-automotive-retail':'ai-automotive-retail','/blog/ai-travel-hospitality':'ai-travel-hospitality'};
+const PAGES={'/':'home','/about':'about','/cv':'cv','/work':'work','/blog':'blog','/contact':'contact','/sitemap':'sitemap','/blog/operating-model':'operating-model','/blog/ai-veterinary-clinics':'ai-veterinary-clinics','/blog/sme-ai-implementation-challenges':'sme-ai-implementation-challenges','/blog/sme-affordable-ai-chatbots':'sme-affordable-ai-chatbots','/blog/sme-ai-perception-gap':'sme-ai-perception-gap','/blog/ai-manufacturing-vietnam-sea':'ai-manufacturing-vietnam-sea','/blog/revenue-ai-os':'revenue-ai-os','/blog/retail-sales-vs-profit':'retail-sales-vs-profit','/blog/revenue-vs-profit-growth':'revenue-vs-profit-growth','/blog/ai-access-to-capability':'ai-access-to-capability','/blog/sea-retail-growth-scale':'sea-retail-growth-scale','/blog/ai-consumer-electronics':'ai-consumer-electronics','/blog/ai-beauty-retail':'ai-beauty-retail','/blog/ai-automotive-retail':'ai-automotive-retail','/blog/ai-travel-hospitality':'ai-travel-hospitality'};
 const notFoundSeo=L=>({title:T[L].nfT,description:T[L].nfD,label:'404',noindex:true});
 async function resolve(path,L){
   const dir=L==='vi'?'/pages/vi/':'/pages/';
@@ -99,6 +99,44 @@ async function resolve(path,L){
   return{html:await getText(dir+'404.html'),seo:notFoundSeo(L)};
 }
 
+/* ---------- CV behind a passcode: data/cv-lock.json is AES-GCM, key = PBKDF2("username:passcode"), see tools/build-cv-lock.py ---------- */
+const CVK='jade-cv-key';
+const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function cvOpen(L,raw){
+  const d=await getJSON('/data/cv-lock.json'),S=crypto.subtle;
+  let key;
+  if(raw)key=await S.importKey('raw',b64u(raw),'AES-GCM',true,['decrypt']);
+  else{const [u,p]=L;const base=await S.importKey('raw',new TextEncoder().encode(u.trim().toLowerCase()+':'+p),'PBKDF2',false,['deriveKey']);
+    key=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64u(d.salt),iterations:d.iter},base,{name:'AES-GCM',length:256},true,['decrypt'])}
+  const open=async x=>new Uint8Array(await S.decrypt({name:'AES-GCM',iv:b64u(x.iv)},key,b64u(x.ct)));
+  await open(d.check);
+  return{d,open,raw:btoa(String.fromCharCode(...new Uint8Array(await S.exportKey('raw',key))))};
+}
+function cvLock(L){
+  const box=view.querySelector('[data-cv-lock]');if(!box)return;
+  const form=box.querySelector('form'),msg=box.querySelector('.cv-lock-msg'),btn=form.querySelector('button');
+  const M=L==='vi'?{wait:'Đang mở…',bad:'Tên đăng nhập hoặc mã chưa đúng, bạn kiểm tra lại nhé.',err:'Chưa mở được CV lúc này, bạn tải lại trang rồi thử lại nhé.'}
+                  :{wait:'Opening…',bad:'That username or passcode does not match. Please check and try again.',err:'The CV could not open right now. Please reload the page and try again.'};
+  let first=null;
+  const show=async c=>{
+    const html=new TextDecoder().decode(await c.open(c.d[L]));
+    const pre=view.querySelector('.cv-pre');(pre||box).insertAdjacentHTML('beforebegin',html);first=(pre||box).previousElementSibling;
+    while(first&&first.previousElementSibling&&first.previousElementSibling.matches('.cv-block')&&!first.previousElementSibling.querySelector('.cv-lead'))first=first.previousElementSibling;
+    view.querySelectorAll('.cv-pre').forEach(e=>e.remove());box.remove();
+    const pdf=new Blob([await c.open(c.d.pdf)],{type:'application/pdf'});
+    const dl=view.querySelector('[data-cv-dl]'),op=view.querySelector('[data-cv-open]');
+    if(dl){dl.href=URL.createObjectURL(pdf);dl.hidden=false}if(op)op.remove();
+  };
+  const saved=sessionStorage.getItem(CVK);
+  if(saved)cvOpen(null,saved).then(show,()=>sessionStorage.removeItem(CVK));
+  form.onsubmit=async e=>{
+    e.preventDefault();if(!crypto.subtle){msg.textContent=M.err;return}
+    msg.textContent=M.wait;btn.disabled=true;
+    try{const c=await cvOpen([form.username.value,form.password.value]);sessionStorage.setItem(CVK,c.raw);msg.textContent='';await show(c);
+      if(first)first.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+    catch(x){msg.textContent=x&&x.name==='OperationError'?M.bad:M.err;btn.disabled=false;form.password.select()}
+  };
+}
 /* ---------- per-view behaviour ---------- */
 function bind(path){
   setLang();
@@ -115,6 +153,7 @@ function bind(path){
   if(L==='en')view.querySelectorAll('.posts article').forEach(a=>{const k=posts[a.querySelector('h2')?.textContent.trim()];if(!k)return;let l=a.querySelector('a');if(!l){l=document.createElement('a');while(a.firstChild)l.append(a.firstChild);a.append(l)}l.setAttribute('href','/blog/'+k)});
   const form=view.querySelector('form');if(form)form.onsubmit=e=>{e.preventDefault();form.querySelector('.feedback').textContent='Preview only · your message was not sent.'};
   nav&&nav.querySelectorAll('a').forEach(a=>{const h=baseOf(a.getAttribute('href'));a.classList.toggle('current',h==='/'?path==='/':path===h||path.startsWith(h+'/'))});
+  cvLock(L);
 }
 
 /* ---------- router ---------- */

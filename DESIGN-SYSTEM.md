@@ -36,7 +36,7 @@ Shape and depth
 - Layout width: `min(1180px, 100% - 48px)` (32px gutters under 760px). Section rhythm `--space-section`.
 
 ## 3. Components and rules
-Header: logo (SVG wordmark with star), nav (About, Work, Blog, Contact), language switch. Current page link gets the terra underline. Under 760px nav collapses into the Menu button.
+Header: logo (SVG wordmark with star), nav (About, CV, Work, Blog, Contact), language switch. Current page link gets the terra underline. Under 760px nav collapses into the Menu button.
 Language switch (`a.lang`): two segments EN | VI, the current language is filled jade with paper text, the other is muted. It is a real link to the same page in the other language. Never a toggle that rewrites text in place.
 Button `.button`: filled jade, paper text, 6px corner, trailing arrow `↗`. One primary button per view. Secondary: text link `.more` with underline in terra.
 Kicker + Heading + Lead: kicker (uppercase label), h1/h2 with one italic jade emphasis phrase, lead paragraph max 520px wide.

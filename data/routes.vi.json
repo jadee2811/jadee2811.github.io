@@ -11,6 +11,12 @@
     "label": "Giới thiệu",
     "image": "assets/og/default.png"
   },
+  "/cv": {
+    "title": "CV | Jade (Bùi Thị Bích Ngọc), AI Product Manager",
+    "description": "CV của Jade: AI Product Manager và Product Owner, hơn 5 năm làm sản phẩm số, UX và triển khai AI. Kinh nghiệm, kết quả, kỹ năng và bản PDF để tải.",
+    "label": "CV",
+    "image": "assets/og/default.png"
+  },
   "/work": {
     "title": "Dự án tiêu biểu | Jade, AI Product Owner",
     "description": "Các nền tảng số và giải pháp AI tiêu biểu trong y tế, bán lẻ, công nghệ, du lịch và vận hành doanh nghiệp, từ nền tảng web đến trợ lý AI.",
