@@ -99,7 +99,7 @@ async function resolve(path,L){
   return{html:await getText(dir+'404.html'),seo:notFoundSeo(L)};
 }
 
-/* ---------- CV behind a passcode: data/cv-lock.json is AES-GCM, key = PBKDF2("username:passcode"), see tools/build-cv-lock.py ---------- */
+/* ---------- CV PDF behind a passcode: data/cv-lock.json is AES-GCM, key = PBKDF2("username:passcode"), see tools/build-cv-lock.py ---------- */
 const CVK='jade-cv-key';
 const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function cvOpen(L,raw){
@@ -114,26 +114,26 @@ async function cvOpen(L,raw){
 }
 function cvLock(L){
   const box=view.querySelector('[data-cv-lock]');if(!box)return;
-  const form=box.querySelector('form'),msg=box.querySelector('.cv-lock-msg'),btn=form.querySelector('button');
+  const dlg=box.querySelector('[data-cv-dialog]'),form=dlg.querySelector('form'),msg=dlg.querySelector('.cv-lock-msg'),btn=form.querySelector('button');
+  const dl=view.querySelector('[data-cv-dl]'),pv=view.querySelector('[data-cv-pdf]');
   const M=L==='vi'?{wait:'Đang mở…',bad:'Tên đăng nhập hoặc mã chưa đúng, bạn kiểm tra lại nhé.',err:'Chưa mở được CV lúc này, bạn tải lại trang rồi thử lại nhé.'}
                   :{wait:'Opening…',bad:'That username or passcode does not match. Please check and try again.',err:'The CV could not open right now. Please reload the page and try again.'};
-  let first=null;
+  let unlocked=false;
   const show=async c=>{
-    const html=new TextDecoder().decode(await c.open(c.d[L]));
-    const pre=view.querySelector('.cv-pre');(pre||box).insertAdjacentHTML('beforebegin',html);first=(pre||box).previousElementSibling;
-    while(first&&first.previousElementSibling&&first.previousElementSibling.matches('.cv-block')&&!first.previousElementSibling.querySelector('.cv-lead'))first=first.previousElementSibling;
-    view.querySelectorAll('.cv-pre').forEach(e=>e.remove());box.remove();
-    const pdf=new Blob([await c.open(c.d.pdf)],{type:'application/pdf'});
-    const dl=view.querySelector('[data-cv-dl]'),op=view.querySelector('[data-cv-open]');
-    if(dl){dl.href=URL.createObjectURL(pdf);dl.hidden=false}if(op)op.remove();
+    const pdf=URL.createObjectURL(new Blob([await c.open(c.d.pdf)],{type:'application/pdf'}));
+    dl.href=pdf;if(pv){pv.href=pdf;pv.hidden=false}unlocked=true;
   };
+  const ask=()=>{msg.textContent='';btn.disabled=false;if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');form.username.focus()};
+  const shut=()=>{if(dlg.open)dlg.close?dlg.close():dlg.removeAttribute('open')};
+  dl.onclick=e=>{if(!unlocked){e.preventDefault();ask()}};
+  dlg.querySelector('[data-cv-close]').onclick=shut;
+  dlg.onclick=e=>{if(e.target===dlg)shut()};
   const saved=sessionStorage.getItem(CVK);
   if(saved)cvOpen(null,saved).then(show,()=>sessionStorage.removeItem(CVK));
   form.onsubmit=async e=>{
     e.preventDefault();if(!crypto.subtle){msg.textContent=M.err;return}
     msg.textContent=M.wait;btn.disabled=true;
-    try{const c=await cvOpen([form.username.value,form.password.value]);sessionStorage.setItem(CVK,c.raw);msg.textContent='';await show(c);
-      if(first)first.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+    try{const c=await cvOpen([form.username.value,form.password.value]);sessionStorage.setItem(CVK,c.raw);await show(c);shut();dl.click()}
     catch(x){msg.textContent=x&&x.name==='OperationError'?M.bad:M.err;btn.disabled=false;form.password.select()}
   };
 }

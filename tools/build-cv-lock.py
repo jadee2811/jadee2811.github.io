@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Encrypt the full CV (the part behind the passcode on /cv and /vi/cv) into data/cv-lock.json.
+"""Encrypt the CV PDF (downloaded with a passcode on /cv and /vi/cv) into data/cv-lock.json.
 
-The plain sources never go in this repo (it is public). Keep them in a private folder:
-    full.en.html   sections shown after unlock on /cv
-    full.vi.html   the same on /vi/cv (links already /vi/...)
-    cv.pdf         the PDF offered for download after unlock
+The page itself shows the CV openly as assets/cv/cv-page.webp (pdftoppm -r 200 of the PDF, saved as
+webp). Only the PDF file is gated. Keep it outside this public repo, in a private folder:
+    cv.pdf         the one-page CV, downloaded after the passcode
 
 Run (username and passcode only in the environment, never in a file here):
     CV_USER=... CV_PASS=... python3 tools/build-cv-lock.py /path/to/private-folder
@@ -36,8 +35,6 @@ def seal(data: bytes):
 
 out = {'v': 1, 'kdf': 'PBKDF2-SHA256', 'iter': ITER, 'salt': b64(salt),
        'check': seal(b'jadeshare-cv'),
-       'en': seal(open(os.path.join(src, 'full.en.html'), 'rb').read()),
-       'vi': seal(open(os.path.join(src, 'full.vi.html'), 'rb').read()),
        'pdf': seal(open(os.path.join(src, 'cv.pdf'), 'rb').read())}
 dst = os.path.join(root, 'data', 'cv-lock.json')
 json.dump(out, open(dst, 'w'), separators=(',', ':'))
