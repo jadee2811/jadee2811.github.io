@@ -316,7 +316,7 @@ html[lang="vi"] .article-heading h1{line-height:1.18}
 .feat-side .side img{aspect-ratio:16/10;max-height:96px}
 .feat-side .side h2{font-size:16px;margin:4px 0}
 @media(max-width:900px){.feat4{grid-template-columns:1fr}.feat4 .big img{aspect-ratio:16/9;flex:none}.feat-side .side img{max-height:none}}
-/* CV page: one-page sheet, preview image public, full image + PDF behind a passcode (spa.js cvLock) */
+/* CV page: one-page sheet shown openly, PDF download behind a passcode dialog (spa.js cvLock) */
 .cv-hero{padding:clamp(48px,8vw,96px) 0 clamp(30px,4vw,48px)}.cv-hero h1{font-size:clamp(40px,7vw,96px);line-height:1;letter-spacing:-.055em;font-weight:400;margin:26px 0 14px}.cv-hero h1 em{font-family:var(--serif);color:var(--jade)}
 .cv-role{font:italic 400 clamp(20px,2.2vw,28px)/1.3 var(--serif);color:var(--terra);margin:0 0 14px}.cv-intro{max-width:620px;color:var(--muted);font-size:clamp(16px,1.3vw,18px);margin:0}
 .cv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px}.cv-actions .more{margin-top:0;padding-top:6px;border-color:var(--terra)}.cv-actions [hidden]{display:none!important}
