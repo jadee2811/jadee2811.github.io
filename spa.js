@@ -117,15 +117,13 @@ function cvLock(L){
   const form=box.querySelector('form'),msg=box.querySelector('.cv-lock-msg'),btn=form.querySelector('button');
   const M=L==='vi'?{wait:'Đang mở…',bad:'Tên đăng nhập hoặc mã chưa đúng, bạn kiểm tra lại nhé.',err:'Chưa mở được CV lúc này, bạn tải lại trang rồi thử lại nhé.'}
                   :{wait:'Opening…',bad:'That username or passcode does not match. Please check and try again.',err:'The CV could not open right now. Please reload the page and try again.'};
-  let first=null;
   const show=async c=>{
-    const html=new TextDecoder().decode(await c.open(c.d[L]));
-    const pre=view.querySelector('.cv-pre');(pre||box).insertAdjacentHTML('beforebegin',html);first=(pre||box).previousElementSibling;
-    while(first&&first.previousElementSibling&&first.previousElementSibling.matches('.cv-block')&&!first.previousElementSibling.querySelector('.cv-lead'))first=first.previousElementSibling;
-    view.querySelectorAll('.cv-pre').forEach(e=>e.remove());box.remove();
-    const pdf=new Blob([await c.open(c.d.pdf)],{type:'application/pdf'});
-    const dl=view.querySelector('[data-cv-dl]'),op=view.querySelector('[data-cv-open]');
-    if(dl){dl.href=URL.createObjectURL(pdf);dl.hidden=false}if(op)op.remove();
+    const url=(k,type)=>c.open(c.d[k]).then(b=>URL.createObjectURL(new Blob([b],{type})));
+    const [img,pdf]=await Promise.all([url('img','image/webp'),url('pdf','application/pdf')]);
+    const pic=box.querySelector('.cv-paper img');pic.src=img;pic.alt=pic.dataset.altFull;
+    box.classList.add('open');const card=box.querySelector('.cv-lock-card');if(card)card.remove();
+    const dl=view.querySelector('[data-cv-dl]'),pv=view.querySelector('[data-cv-pdf]'),op=view.querySelector('[data-cv-open]');
+    if(dl){dl.href=pdf;dl.hidden=false}if(pv){pv.href=pdf;pv.hidden=false}if(op)op.remove();
   };
   const saved=sessionStorage.getItem(CVK);
   if(saved)cvOpen(null,saved).then(show,()=>sessionStorage.removeItem(CVK));
@@ -133,7 +131,7 @@ function cvLock(L){
     e.preventDefault();if(!crypto.subtle){msg.textContent=M.err;return}
     msg.textContent=M.wait;btn.disabled=true;
     try{const c=await cvOpen([form.username.value,form.password.value]);sessionStorage.setItem(CVK,c.raw);msg.textContent='';await show(c);
-      if(first)first.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+      view.querySelector('.cv-hero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
     catch(x){msg.textContent=x&&x.name==='OperationError'?M.bad:M.err;btn.disabled=false;form.password.select()}
   };
 }
