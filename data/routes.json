@@ -11,6 +11,12 @@
     "label": "About",
     "image": "assets/og/default.png"
   },
+  "/cv": {
+    "title": "CV | Jade (Bui Thi Bich Ngoc), AI Product Manager",
+    "description": "Jade's CV: AI Product Manager and Product Owner with 5+ years across digital product, UX and AI deployment. Experience, impact, skills and a PDF to download.",
+    "label": "CV",
+    "image": "assets/og/default.png"
+  },
   "/work": {
     "title": "Selected Work | Jade, AI Product Owner",
     "description": "Selected digital platforms and AI solutions across healthcare, retail, technology, tourism and enterprise operations, from web platforms to AI assistants.",

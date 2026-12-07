@@ -55,7 +55,7 @@ def localize(lang,p):
         for a,b in VI_TEXT:
             assert a in s,a
             s=s.replace(a,b)
-        s=re.sub(r'href="/(about|work|blog|contact|sitemap)"',r'href="/vi/\1"',s)
+        s=re.sub(r'href="/(about|cv|work|blog|contact|sitemap)"',r'href="/vi/\1"',s)
         s=s.replace('<a class="logo" href="/"','<a class="logo" href="/vi/"')
         s=s.replace('<a href="/sitemap.xml"','<a href="/sitemap.xml"')
     other='vi' if lang=='en' else 'en'
@@ -83,6 +83,7 @@ def jsonld(lang,path,r,url,img):
 def page_type(p):
     if p=='/':return 'WebPage'
     if p=='/about':return 'AboutPage'
+    if p=='/cv':return 'ProfilePage'
     if p=='/blog':return 'Blog'
     if p=='/contact':return 'ContactPage'
     if p in('/work','/sitemap'):return 'CollectionPage'
@@ -119,7 +120,7 @@ def sitemap_page(lang):
     rt=R[lang];pre='' if lang=='en' else '/vi'
     def li(p):return f'<li><a href="{p}">{html.escape(rt[p]["label"])}</a><span>{html.escape(rt[p]["description"])}</span></li>'
     def group(h,keys):return f'<div><h2>{h}</h2><ul>'+''.join(li(k) for k in keys)+'</ul></div>'
-    main=[k for k in ('/','/about','/work','/blog','/contact') if k in routes]
+    main=[k for k in ('/','/about','/cv','/work','/blog','/contact') if k in routes]
     works=[k for k in routes if k.startswith('/work/')];posts=[k for k in routes if k.startswith('/blog/')]
     if lang=='en':
         head='<section class="pagehero"><label>SITEMAP</label><h1>Every page, <em>in one place.</em></h1><p>All pages of jadeshare.space. Looking for something specific? Start here.</p></section>'
@@ -141,7 +142,7 @@ nf={'title':'Page not found (404) | Jade','description':'This page does not exis
 open(os.path.join(root,'404.html'),'w',encoding='utf8').write(render('en','/404',nf,True,False))
 
 # ---------- sitemap.xml with hreflang alternates ----------
-def prio(p):return '1.0' if p=='/' else '0.8' if p in('/about','/work','/contact') else '0.6' if p!='/sitemap' else '0.3'
+def prio(p):return '1.0' if p=='/' else '0.8' if p in('/about','/cv','/work','/contact') else '0.6' if p!='/sitemap' else '0.3'
 sm=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for p,r in routes.items():
     img=site+'/'+r.get('image',DEFAULT_IMG)

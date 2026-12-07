@@ -11,3 +11,9 @@ Static HTML, CSS, and JavaScript. Project scenarios and mockup data are illustra
     python3 tools/build-routes.py
 
 `spa.js` is the router (clean URLs, no reload, fade/slide transition). Page bodies: `pages/*.html`; case studies and field notes: `data/content.json`; showcase projects: `data/showcase/<slug>.json`; per-route titles/descriptions: `data/routes.json`. Old `.html` URLs are small redirect stubs.
+
+## CV behind a passcode
+
+`/cv` and `/vi/cv` show a public preview; the full CV (detailed experience, skills, education, PDF) is in `data/cv-lock.json`, AES-256-GCM encrypted with a key derived from `username:passcode` (PBKDF2-SHA256, 600k rounds) and decrypted in the browser by `spa.js`. The plain sources are kept outside this public repo. To change the content or the passcode:
+
+    CV_USER=... CV_PASS=... python3 tools/build-cv-lock.py /path/to/private/cv-folder
