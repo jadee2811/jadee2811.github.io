@@ -323,3 +323,7 @@ html:lang(vi) .kicker,html:lang(vi) label,html:lang(vi) small,html:lang(vi) .str
  background:var(--sp) center/contain no-repeat!important;opacity:var(--spo)!important}
 :is(.card,.spot)[href$="/umc-ai"]{--g1:#d9f2e4;--g2:#7fc6a8;--bd:color-mix(in srgb,#7fc6a8,#10281a 40%)}
 .card::after,.spot::after{top:30%!important;height:38%!important;width:28%!important}
+
+/* ===== ROUND 11: cards kept plain until a reference is found: soft solid brand gradient, no dots, grain, sparkles ===== */
+.card::before,.spot::before,.card::after,.spot::after{content:none!important;display:none!important}
+.card,.spot{background:linear-gradient(160deg,var(--g1),var(--g2))!important;border:0!important;border-radius:20px!important}
