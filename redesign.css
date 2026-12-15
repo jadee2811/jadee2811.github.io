@@ -1,0 +1,28 @@
+/* Redesign branch: immersive painterly style (Dak Lak). Overrides style.css on top of it. */
+:root{--display:"Baloo 2",Arial,sans-serif;--body:Figtree,Arial,sans-serif}
+body{font-family:var(--body)}
+/* header floats over the home hero */
+body:has(.hero-immersive) header{position:absolute;left:0;right:0;top:0;z-index:50;color:#fff;margin:auto;background:transparent;box-shadow:none;clip-path:none}
+body:has(.hero-immersive) .menu{background-color:rgba(255,255,255,.2);border:0;color:#fff;border-radius:99px}
+body:has(.hero-immersive) header nav.open a{color:var(--ink)}
+body:has(.hero-immersive) header nav a,body:has(.hero-immersive) .lang,body:has(.hero-immersive) .lang i{color:#fff}
+body:has(.hero-immersive) .lang{background:rgba(255,255,255,.2);border:0;backdrop-filter:blur(8px)}
+body:has(.hero-immersive) .logo svg *{fill:#fff;stroke:#fff}
+.lang,.button,.more,.filters button{border-radius:99px}
+.button{font-family:var(--body);font-weight:600;background:var(--jade)}
+/* hero */
+main>section.hero-immersive{width:100%;max-width:none;min-height:100vh;margin:0;padding:140px 24px 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
+ background:linear-gradient(rgba(8,38,12,.32),rgba(8,38,12,.58)),url(/assets/hero-dak-lak.webp) center/cover}
+.hero-immersive .hero-copy{max-width:900px;display:flex;flex-direction:column;align-items:center}
+.hero-immersive .kicker{color:#fff;font:800 20px var(--display);letter-spacing:.08em;display:block}
+.hero-immersive .kicker small{display:none}
+.hero-immersive h1{font:800 clamp(38px,5.4vw,80px)/1.02 var(--display);letter-spacing:-.01em;text-transform:uppercase;color:#fff;margin:22px 0;text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.hero-immersive h1 em{font-family:var(--display);font-style:normal;color:#cdf0c0}
+.hero-immersive .hero-foot{align-items:center;text-align:center}
+.hero-immersive .hero-foot p{color:#fff;font-size:18px;max-width:540px}
+.hero-immersive .button{background:#fff;color:#12361a;padding:15px 30px;box-shadow:none}
+.hero-immersive .button:hover{background:#e3f3dc}
+@media(max-width:760px){body:has(.hero-immersive) header{padding:0 16px}main>section.hero-immersive{padding-top:110px}}
+/* headings sitewide */
+h1,h2,.spot h3{font-family:var(--display)}
+h1 em,h2 em{font-family:var(--display);font-style:normal}
