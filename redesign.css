@@ -284,3 +284,12 @@ html:lang(vi) .kicker,html:lang(vi) label,html:lang(vi) small,html:lang(vi) .str
 /* soft light bloom on the opposite corner for depth */
 .card::after,.spot::after{content:""!important;position:absolute;left:-20%;top:-30%;width:70%;height:90%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);opacity:.6}
 .spot>small,.spot h3,.spot p{z-index:2}
+
+/* ===== ROUND 8: Little Prince doodle on the right ===== */
+.about-prince{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,360px);align-items:center;gap:clamp(24px,5vw,72px)}
+.about-prince .prince-inner{grid-column:1;grid-row:1}
+.prince-fig{grid-column:2;grid-row:1;position:relative;z-index:1}
+.prince-fig svg{width:100%;height:auto;display:block;animation:prince-float 6s ease-in-out infinite}
+@keyframes prince-float{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.prince-fig svg{animation:none}}
+@media(max-width:760px){.about-prince{grid-template-columns:1fr}.prince-fig{grid-column:1;grid-row:2;max-width:260px;margin:8px auto 0}}
