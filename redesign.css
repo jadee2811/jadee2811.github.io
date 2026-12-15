@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap");
 /* Redesign branch: immersive painterly style (Dak Lak). Overrides style.css on top of it. */
 :root{--display:"Baloo 2",Arial,sans-serif;--body:Figtree,Arial,sans-serif}
 body{font-family:var(--body)}
@@ -61,7 +62,6 @@ header nav.open a{color:#fff!important}
 .button:hover{background:#155327;transform:translateY(-1px)}
 .button.secondary,.button.alt{background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--jade);backdrop-filter:blur(6px)}
 .more{border:0;border-bottom:0;padding:0;margin-top:20px;font-weight:600;color:var(--jade)}
-.more::after{content:" ›"}
 .close a{border-radius:999px;border:0;background:#fff;color:var(--deep);padding:16px 32px;font-weight:600}
 .close a:hover{background:#e3f3dc;color:var(--deep)}
 .filters button{border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:9px 18px;font-weight:500}
@@ -154,3 +154,24 @@ jason-widget{--button-radius:999px;--icon-button-radius:999px}
 .sc-cover{border-radius:var(--r-card)!important;box-shadow:0 24px 55px rgba(18,58,34,.18)}
 .hero-immersive .kicker{font:800 18px var(--display)!important;letter-spacing:.08em!important;color:#fff!important}
 .sc-hero .kicker,.sc-hero .kicker *,.article-hero .kicker,.article-hero .kicker *{color:#cdf0c0!important}
+
+/* ===== ROUND 3: one weight scale =====
+ h1 800 | h2-h4 + emphasis 700 | lead/quote 500 | body 400 | UI (nav, button, chip) 600 | mono labels 500 */
+:root{--mono:"Spline Sans Mono",ui-monospace,Menlo,monospace}
+h1,h1 em,h1 b,h1 strong{font-weight:800!important}
+h2,h3,h4,h2 em,h3 em,h4 em,h2 b,h3 b,.pagehero em,.close em,.about em,.intro em,.contact em,.sc-steps b,.sc-stats em,.sc-body b.num{font-weight:700!important;font-family:var(--display)!important;font-style:normal!important}
+em{font-style:normal}
+.lead,p.lead,.about .lead,.article-heading>p,.sc-hero>p,.pagehero p,.cv-intro,.story-text .lead,.sign-line,blockquote,.prince-cite,.life-head p{font-weight:500!important;font-style:normal!important}
+.sc-body b,.about b{font-style:normal}
+body,p,li,dd,td,.writing span{font-weight:400}
+nav a,.button,.more,.filters button,.lang,.lang b,.lang i,.close a,.menu,.to-top,button.button,.tag{font-weight:600!important}
+figcaption,.sc-cap{font-weight:500!important}
+.kicker,label,small,.art>span,.strip,.strip span,.full-footer b,.sc-hero dt,.casehero span,.casehero b,.article-by,.filters button b,.card>small,.bcard small,.writing small,.posts small,.spot>small,.mainpost small,.row.head,.article-body aside b,.life-tile small,.cv-role label{font-family:var(--mono)!important;font-weight:500!important;font-style:normal!important}
+.hero-immersive .kicker{font-family:var(--display)!important;font-weight:800!important}
+.hero-place{font-family:var(--body);font-weight:600}
+/* arrows: text arrow only, never doubled */
+.more::after,.more::before{content:none!important}
+/* about page leftovers */
+.journey>li>b{font-family:var(--mono)!important;font-weight:500!important;font-style:normal!important;letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
+.about-values li>b{font-family:var(--display)!important;font-weight:700!important;font-style:normal!important;color:var(--jade)}
+.more-in em,.more-in em *{font-family:var(--display)!important;font-weight:700!important;font-style:normal!important}
