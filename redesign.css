@@ -233,3 +233,32 @@ main>section.sc-hero{padding:64px max(24px,calc((100vw - 860px)/2)) 48px!importa
 .sc-hero h1{color:#fff!important;font-size:clamp(32px,4.4vw,56px)!important;line-height:1.08!important;margin:14px 0 16px!important;text-transform:none}
 .sc-hero dd{color:#fff!important}
 .sc-hero dt{color:#cdf0c0!important}
+
+/* ===== ROUND 6: header floats over any page that opens with a painterly banner; article covers uncropped ===== */
+body:has(#view>.pagehero:first-child) header,body:has(#view>.sc-hero:first-child) header,body:has(#view>.article-hero:first-child) header,body:has(main>section.pagehero:first-child) header,body:has(main>section.sc-hero:first-child) header,body:has(main>section.article-hero:first-child) header{position:absolute!important;left:0;right:0;top:0;z-index:50;margin:auto;background:transparent!important;box-shadow:none!important;clip-path:none!important}
+body:has(main>section.pagehero:first-child) header nav.open,body:has(main>section.sc-hero:first-child) header nav.open,body:has(main>section.article-hero:first-child) header nav.open{background:var(--deep)!important}
+main>section.pagehero:first-child{padding-top:150px!important}
+main>section.sc-hero:first-child{padding-top:140px!important}
+main>section.article-hero:first-child .article-heading{padding-top:130px!important}
+@media(max-width:760px){main>section.pagehero:first-child{padding-top:110px!important}main>section.sc-hero:first-child{padding-top:106px!important}main>section.article-hero:first-child .article-heading{padding-top:100px!important}}
+/* soft shade at top of banners so nav stays readable */
+main>section.pagehero:first-child,main>section.sc-hero:first-child,main>section.article-hero:first-child .article-heading{background-image:linear-gradient(rgba(8,38,12,.55),rgba(8,38,12,.4) 30%,rgba(8,38,12,.72)),var(--banner,url(/assets/hero-dak-lak.webp))!important}
+main>section.sc-hero:first-child{--banner:url(/assets/hero-bao-loc.webp)}
+main>section.article-hero:first-child .article-heading{--banner:url(/assets/hero-hue.webp)}
+/* article cover: show the whole illustration */
+.article-hero>img{width:min(760px,calc(100% - 48px))!important;max-height:none!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important}
+main>section.pagehero.pagehero.pagehero:first-child{padding-top:150px!important}
+@media(max-width:760px){main>section.pagehero.pagehero.pagehero:first-child{padding-top:112px!important}}
+/* case pages: the hidden cover div is first-child, so match the banner as first section */
+body:has(main>section.sc-hero:first-of-type) header{position:absolute!important;left:0;right:0;top:0;z-index:50;margin:auto;background:transparent!important;box-shadow:none!important;clip-path:none!important}
+body:has(main>section.sc-hero:first-of-type) header nav.open{background:var(--deep)!important}
+main>section.sc-hero:first-of-type{padding-top:140px!important;background-image:linear-gradient(rgba(8,38,12,.55),rgba(8,38,12,.4) 30%,rgba(8,38,12,.72)),url(/assets/hero-bao-loc.webp)!important}
+@media(max-width:760px){main>section.sc-hero:first-of-type{padding-top:106px!important}}
+/* case pages are wrapped in a div: match by .sc-hero itself */
+body:has(.sc-hero) header{position:absolute!important;left:0;right:0;top:0;z-index:50;margin:auto;background:transparent!important;box-shadow:none!important;clip-path:none!important}
+body:has(.sc-hero) header nav.open{background:var(--deep)!important}
+.sc-hero.sc-hero{padding-top:140px!important;background-image:linear-gradient(rgba(8,38,12,.55),rgba(8,38,12,.4) 30%,rgba(8,38,12,.72)),url(/assets/hero-bao-loc.webp)!important}
+@media(max-width:760px){.sc-hero.sc-hero{padding-top:106px!important}}
+/* Vietnamese: the mono fonts mis-draw stacked tone marks (ế ộ ữ), so labels use Figtree there */
+html:lang(vi){--mono:Figtree,Arial,sans-serif}
+html:lang(vi) .kicker,html:lang(vi) label,html:lang(vi) small,html:lang(vi) .strip,html:lang(vi) .art>span,html:lang(vi) .sc-hero dt,html:lang(vi) .article-by,html:lang(vi) .full-footer b,html:lang(vi) .journey>li>b,html:lang(vi) .crumbs a,html:lang(vi) .hero-place{letter-spacing:.1em!important;font-weight:600!important}
