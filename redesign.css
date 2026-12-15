@@ -304,3 +304,22 @@ html:lang(vi) .kicker,html:lang(vi) label,html:lang(vi) small,html:lang(vi) .str
 .life-tile.dark figcaption{background:linear-gradient(transparent,rgba(0,0,0,.25))!important;color:#fff}
 .life-tile:hover img{transform:scale(1.04)}
 .life-tile img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+
+/* ===== ROUND 10: project cards go doodle + painterly: watercolour wash, paper grain, hand-drawn sparkles (still no illustration) ===== */
+:is(.card,.spot){--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%2310281a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 22l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Cpath d='M86 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M64 18q10-8 20 0t20 0' /%3E%3Cpath d='M18 92q8 6 16 0' /%3E%3Ccircle cx='96' cy='34' r='2.2'/%3E%3C/svg%3E");--spo:.35;--bd:color-mix(in srgb,var(--g2),#10281a 38%)}
+:is(.card,.spot)[href$="/viettel-store"],:is(.card,.spot)[href$="/media-mart"],:is(.card,.spot)[href$="/jungle-boss"],:is(.card,.spot)[href$="/truong-son"]{--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 22l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Cpath d='M86 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M64 18q10-8 20 0t20 0' /%3E%3Cpath d='M18 92q8 6 16 0' /%3E%3Ccircle cx='96' cy='34' r='2.2'/%3E%3C/svg%3E");--spo:.5;--bd:rgba(255,255,255,.35)}
+:is(.card,.spot)[href$="/viettel-store"]{--g1:#f2667f;--g2:#c93a58}
+:is(.card,.spot)[href$="/media-mart"]{--g1:#f2705f;--g2:#b8353a}
+:is(.card,.spot)[href$="/jungle-boss"]{--g1:#4f9a6a;--g2:#1c4a32}
+:is(.card,.spot)[href$="/truong-son"]{--g1:#b98650;--g2:#59391f}
+.card,.spot{
+ --a:color-mix(in srgb,var(--g2),#fff 40%);--b:color-mix(in srgb,var(--g2),#000 14%);
+ background:radial-gradient(55% 65% at 88% 16%,var(--a),transparent 72%),radial-gradient(60% 70% at 6% 98%,var(--b),transparent 70%),radial-gradient(45% 55% at 45% 45%,var(--g1),transparent 82%),var(--g2)!important;
+ border:1.5px solid var(--bd)!important;border-radius:24px 20px 26px 21px/21px 26px 20px 24px!important}
+.card::before,.spot::before{
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ -webkit-mask-image:none;mask-image:none;opacity:.22;mix-blend-mode:multiply}
+.card::after,.spot::after{left:auto!important;top:14%!important;right:5%;width:30%!important;height:46%!important;
+ background:var(--sp) center/contain no-repeat!important;opacity:var(--spo)!important}
+:is(.card,.spot)[href$="/umc-ai"]{--g1:#d9f2e4;--g2:#7fc6a8;--bd:color-mix(in srgb,#7fc6a8,#10281a 40%)}
+.card::after,.spot::after{top:30%!important;height:38%!important;width:28%!important}
