@@ -262,3 +262,25 @@ body:has(.sc-hero) header nav.open{background:var(--deep)!important}
 /* Vietnamese: the mono fonts mis-draw stacked tone marks (ế ộ ữ), so labels use Figtree there */
 html:lang(vi){--mono:Figtree,Arial,sans-serif}
 html:lang(vi) .kicker,html:lang(vi) label,html:lang(vi) small,html:lang(vi) .strip,html:lang(vi) .art>span,html:lang(vi) .sc-hero dt,html:lang(vi) .article-by,html:lang(vi) .full-footer b,html:lang(vi) .journey>li>b,html:lang(vi) .crumbs a,html:lang(vi) .hero-place{letter-spacing:.1em!important;font-weight:600!important}
+
+/* ===== ROUND 7: project thumbnails get a soft comic-style gradient + halftone dots (pure CSS, no illustration) ===== */
+:is(.card,.spot){--g1:#ffffff;--g2:#dff1e6;--dot:rgba(18,58,34,.16)}
+:is(.card,.spot)[href$="/umc"]{--g1:#ffffff;--g2:#d6ecff;--dot:rgba(30,100,190,.20)}
+:is(.card,.spot)[href$="/umc-ai"]{--g1:#eaf6e2;--g2:#b9dfd0;--dot:rgba(18,90,60,.20)}
+:is(.card,.spot)[href$="/money-forward"]{--g1:#ffffff;--g2:#ffe2bd;--dot:rgba(226,117,15,.24)}
+:is(.card,.spot)[href$="/rang-dong"]{--g1:#ffffff;--g2:#ffd6d1;--dot:rgba(227,30,36,.20)}
+:is(.card,.spot)[href$="/viettel-store"]{--g1:#ff3a66;--g2:#c40030;--dot:rgba(255,255,255,.22)}
+:is(.card,.spot)[href$="/media-mart"]{--g1:#ff4338;--g2:#a8000c;--dot:rgba(255,255,255,.22)}
+:is(.card,.spot)[href$="/jungle-boss"]{--g1:#2a8a52;--g2:#0b2b19;--dot:rgba(255,255,255,.16)}
+:is(.card,.spot)[href$="/truong-son"]{--g1:#a8743d;--g2:#35200f;--dot:rgba(255,255,255,.16)}
+.card,.spot{background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 100%)!important}
+.card::before,.spot::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(circle,var(--dot) 1.3px,transparent 1.9px) 0 0/11px 11px;
+ -webkit-mask-image:linear-gradient(120deg,transparent 35%,#000 100%);mask-image:linear-gradient(120deg,transparent 35%,#000 100%)}
+.card .art,.card h2,.spot>*{position:relative}
+.card .art{z-index:1}.card h2{z-index:2}
+.spot img.logo-thumb,.spot .wm{position:absolute}
+.card .art img.logo-thumb,.card .art .wm{position:absolute}
+/* soft light bloom on the opposite corner for depth */
+.card::after,.spot::after{content:""!important;position:absolute;left:-20%;top:-30%;width:70%;height:90%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);opacity:.6}
+.spot>small,.spot h3,.spot p{z-index:2}
