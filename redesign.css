@@ -327,3 +327,10 @@ html:lang(vi) .kicker,html:lang(vi) label,html:lang(vi) small,html:lang(vi) .str
 /* ===== ROUND 11: cards kept plain until a reference is found: soft solid brand gradient, no dots, grain, sparkles ===== */
 .card::before,.spot::before,.card::after,.spot::after{content:none!important;display:none!important}
 .card,.spot{background:linear-gradient(160deg,var(--g1),var(--g2))!important;border:0!important;border-radius:20px!important}
+
+/* ===== ROUND 12: rounded arrow icon replaces the sharp ↗ glyph ===== */
+.ar{display:inline-block;flex:none;width:1em;height:1em;margin-left:.4em;vertical-align:-.14em;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8.5 7H17v8.5'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8.5 7H17v8.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.card>i .ar,.spot>i .ar,.card .art>i .ar{margin:0;width:.9em;height:.9em;vertical-align:middle}
+.btn,.pill,a.btn,.close a,.hero a,button{align-items:center}
