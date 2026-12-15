@@ -12,7 +12,7 @@ body:has(.hero-immersive) .logo svg *{fill:#fff;stroke:#fff}
 .button{font-family:var(--body);font-weight:600;background:var(--jade)}
 /* hero */
 main>section.hero-immersive{width:100%;max-width:none;min-height:100vh;margin:0;padding:140px 24px 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
- background:linear-gradient(rgba(8,38,12,.32),rgba(8,38,12,.58)),url(/assets/hero-dak-lak.webp) center/cover}
+}
 .hero-immersive .hero-copy{max-width:900px;display:flex;flex-direction:column;align-items:center}
 .hero-immersive .kicker{color:#fff;font:800 20px var(--display);letter-spacing:.08em;display:block}
 .hero-immersive .kicker small{display:none}
@@ -26,3 +26,16 @@ main>section.hero-immersive{width:100%;max-width:none;min-height:100vh;margin:0;
 /* headings sitewide */
 h1,h2,.spot h3{font-family:var(--display)}
 h1 em,h2 em{font-family:var(--display);font-style:normal}
+/* hero slideshow: 5 places, 8s each, pure CSS so it survives SPA routing and prerender */
+main>section.hero-immersive{position:relative;overflow:hidden;isolation:isolate;background:#1f4d1c url(/assets/hero-dak-lak.webp) center/cover}
+.hero-slides{position:absolute;inset:0;z-index:-2}
+.hero-slides i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:hs-fade 40s infinite;animation-delay:calc(var(--i)*8s - 1s)}
+
+.hero-immersive::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,38,12,.32),rgba(8,38,12,.6))}
+@keyframes hs-fade{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
+.hero-place{position:absolute;left:max(24px,4vw);bottom:28px;z-index:2;height:34px;min-width:220px;font:600 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.hero-place span{position:absolute;left:0;bottom:0;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);white-space:nowrap;opacity:0;animation:hs-fade 40s infinite;animation-delay:calc(var(--i)*8s - 1s)}
+.hero-place span::before{content:"● ";color:#cdf0c0}
+
+@media(max-width:760px){.hero-place{bottom:90px;left:16px}}
+@media(prefers-reduced-motion:reduce){.hero-slides i,.hero-place span{animation:none}.hero-slides i:not(:first-child),.hero-place span:not(:first-child){display:none}}
