@@ -197,7 +197,7 @@ b.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motio
 const on=()=>{b.classList.toggle('show',scrollY>500);lab()};addEventListener('scroll',on,{passive:true});on();document.body.append(b)})();
 
 /* chat widget: same 6px corners as the site's buttons */
-(()=>{let n=0;const t=setInterval(()=>{const w=document.querySelector('jason-widget');if(w){w.style.setProperty('--button-radius','6px');w.style.setProperty('--icon-button-radius','6px');const r=w.shadowRoot;if(r&&!r.querySelector('#jade-corners')){const s=document.createElement('style');s.id='jade-corners';s.textContent='.tag,.suggestions>button{border-radius:6px!important}@media(max-width:760px){.ui-launcher-note .suggestions{display:none!important}}';r.append(s)}if(r&&r.querySelector('#jade-corners')){clearInterval(t)}}else if(++n>80)clearInterval(t)},250)})();
+(()=>{let n=0;const t=setInterval(()=>{const w=document.querySelector('jason-widget');if(w){w.style.setProperty('--button-radius','999px');w.style.setProperty('--icon-button-radius','999px');const r=w.shadowRoot;if(r&&!r.querySelector('#jade-corners')){const s=document.createElement('style');s.id='jade-corners';s.textContent='.tag,.suggestions>button{border-radius:999px!important}@media(max-width:760px){.ui-launcher-note .suggestions{display:none!important}}';r.append(s)}if(r&&r.querySelector('#jade-corners')){clearInterval(t)}}else if(++n>80)clearInterval(t)},250)})();
 
 /* ---------- intro: night sky, falling star, star-shaped zoom into the home page ---------- */
 (()=>{
@@ -207,40 +207,20 @@ const on=()=>{b.classList.toggle('show',scrollY>500);lab()};addEventListener('sc
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,R=(a,b)=>a+rnd()*(b-a);
   const S4=(r)=>`M0-${r}L${r*.26}-${r*.26}L${r} 0L${r*.26} ${r*.26}L0 ${r}L-${r*.26} ${r*.26}L-${r} 0L-${r*.26}-${r*.26}Z`;
   let st='';
-  for(let i=0;i<230;i++){const x=R(0,1440),y=R(0,560)*R(.55,1),r=R(.5,2);st+=`<circle class="i-st" style="animation-delay:${R(0,3).toFixed(2)}s;animation-duration:${R(1.6,3.4).toFixed(1)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff"/>`}
-  for(let i=0;i<16;i++){const x=R(30,1410),y=R(20,430),r=R(5,10);st+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><path class="i-tw4" style="animation-delay:${R(0,3).toFixed(2)}s" d="${S4(r)}" fill="#fff6d8"/></g>`}
-  const conifer=(x,y,s,c1,c2)=>`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-4" y="-6" width="8" height="26" fill="#1a1410"/><path d="M0-120L34-50H14L44 0H-44L-14-50H-34Z" fill="${c1}"/></g>`;
-  const round=(x,y,s,c)=>`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><path d="M-7 0L-5-60H5L7 0Z" fill="#1a1410"/><circle cx="0" cy="-95" r="55" fill="${c}"/><circle cx="-38" cy="-70" r="38" fill="${c}"/><circle cx="38" cy="-70" r="38" fill="${c}"/><circle cx="-14" cy="-120" r="30" fill="#ffffff10"/></g>`;
-  const tall=(x,y,s,c1,c2)=>`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-8" y="-30" width="16" height="70" fill="#1a1410"/><path d="M0-230L70-110H-70Z" fill="${c2}"/><path d="M0-170L90-30H-90Z" fill="${c1}"/></g>`;
-  let back='',mid='',front='',flowers='';
-  for(let x=-10;x<1460;x+=R(34,60))back+=conifer(x,R(612,640),R(.55,.9),'#0f3a31');
-  [[110,.85],[300,1.2],[520,.8],[740,1.05],[930,.8],[1130,1.25],[1330,.9]].forEach(([x,s],k)=>mid+=k%3==1?tall(x,690,s,'#0a2c24','#0e3830'):conifer(x,700,s*2,k%2?'#0c3128':'#0a2a22'));
-  [[60,1.5],[210,1.0],[420,1.3],[640,1.0],[860,1.45],[1060,1.0],[1250,1.5],[1400,1.1]].forEach(([x,s],k)=>front+=k%2?round(x,745+R(0,20),s,'#072a22'):conifer(x,760+R(0,15),s*1.5,'#061f1a'));
-  for(let i=0;i<46;i++){const x=R(0,1440),y=R(735,795),c=['#d9a77a','#e8d9b4','#c98a7a','#cfd8d0'][i%4];flowers+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${R(2,3.6).toFixed(1)}" fill="${c}" opacity=".8"/>`}
+  for(let i=0;i<110;i++){const x=R(0,1440),y=R(0,420)*R(.5,1),r=R(.6,2.1);st+=`<circle class="i-st" style="animation-delay:${R(0,3).toFixed(2)}s;animation-duration:${R(1.6,3.4).toFixed(1)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff"/>`}
+  for(let i=0;i<14;i++){const x=R(30,1410),y=R(20,380),r=R(5,10);st+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><path class="i-tw4" style="animation-delay:${R(0,3).toFixed(2)}s" d="${S4(r)}" fill="#fff6d8"/></g>`}
   const d=document.createElement('div');d.id='intro';d.setAttribute('aria-hidden','true');
   d.innerHTML=`<svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="i-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f1c"/><stop offset=".6" stop-color="#0b2a2a"/><stop offset="1" stop-color="#14473c"/></linearGradient>
+    <linearGradient id="i-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f1c" stop-opacity=".9"/><stop offset=".6" stop-color="#0b2a2a" stop-opacity=".8"/><stop offset="1" stop-color="#14473c" stop-opacity=".7"/></linearGradient>
     <linearGradient id="i-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3d6"/><stop offset="1" stop-color="#f6f4ed"/></linearGradient>
     <radialGradient id="i-moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
     <mask id="i-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="800"><rect width="1440" height="800" fill="#fff"/><g transform="translate(720 400)"><path class="i-hole" d="${S4(1)}" fill="#000"/></g></mask>
   </defs>
   <g mask="url(#i-mask)">
-    <rect width="1440" height="800" fill="url(#i-night)"/>
-    <rect class="i-dawn" width="1440" height="800" fill="url(#i-dawn)"/>
+    <image href="/assets/hero-dak-lak.webp" width="1440" height="800" preserveAspectRatio="xMidYMid slice"/>
+    <rect class="i-night" width="1440" height="800" fill="url(#i-night)"/>
     <g class="i-sky">${st}</g>
-    <circle cx="1130" cy="150" r="150" fill="url(#i-moon)" class="i-glow"/>
-    <circle cx="1130" cy="150" r="46" fill="#fff3cf"/>
-    <g class="i-forest">
-      <path d="M0 600 Q300 560 620 610 T1440 585 V800H0Z" fill="#0c3a30"/>
-      <g>${back}</g>
-      <path d="M0 665 Q380 625 760 675 T1440 655 V800H0Z" fill="#0a2e26"/>
-      <g>${mid}</g>
-      <path d="M0 725 Q380 695 760 735 T1440 715 V800H0Z" fill="#061c17"/>
-      <path d="M560 800C610 770 650 760 630 730" stroke="#24463a" stroke-width="16" fill="none" stroke-linecap="round" opacity=".7"/>
-      <g>${front}</g>
-      <g>${flowers}</g>
-    </g>
     <g class="i-shoot"><g class="i-blink"><path d="${S4(15)}" fill="#f2c46d"/></g></g>
   </g>
   <g transform="translate(720 400)"><g class="i-corewrap"><path class="i-core" d="${S4(1)}" fill="#f2c46d"/></g></g>
@@ -254,7 +234,7 @@ const on=()=>{b.classList.toggle('show',scrollY>500);lab()};addEventListener('sc
 #intro .i-blink{animation:i-blink 1.1s ease-in-out infinite;filter:drop-shadow(0 0 6px #f2c46d)}
 #intro .i-corewrap{animation:i-blink 1.3s ease-in-out infinite}
 #intro .i-glow{animation:i-gl 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-#intro .i-dawn{opacity:0;animation:i-dawn 1.6s ease-in 3.5s forwards}
+#intro .i-night{animation:i-nightout 1.8s ease-in 3.2s forwards}
 #intro .i-sky,#intro .i-forest{animation:i-fade 1.4s ease-in 3.8s forwards}
 #intro .i-shoot{animation:i-shoot 2.4s cubic-bezier(.35,0,.55,1) .4s both;transform:translate(1010px,-40px)}
 #intro .i-hole{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:i-zoom 1.7s cubic-bezier(.65,0,.35,1) 3.4s forwards}
@@ -267,6 +247,7 @@ body.intro-lock{overflow:hidden}
 @keyframes i-core{0%{transform:scale(0);opacity:0}100%{transform:scale(30);opacity:1}}
 @keyframes i-zoom{0%{transform:scale(0)}100%{transform:scale(3000)}}
 @keyframes i-dawn{to{opacity:1}}
+@keyframes i-nightout{to{opacity:0}}
 @keyframes i-fade{to{opacity:0}}
 @keyframes i-out{to{opacity:0;visibility:hidden}}
 `;

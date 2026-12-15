@@ -7,7 +7,6 @@ body:has(.hero-immersive) .menu{background-color:rgba(255,255,255,.2);border:0;c
 body:has(.hero-immersive) header nav.open a{color:var(--ink)}
 body:has(.hero-immersive) header nav a,body:has(.hero-immersive) .lang,body:has(.hero-immersive) .lang i{color:#fff}
 body:has(.hero-immersive) .lang{background:rgba(255,255,255,.2);border:0;backdrop-filter:blur(8px)}
-body:has(.hero-immersive) .logo svg *{fill:#fff;stroke:#fff}
 .lang,.button,.more,.filters button{border-radius:99px}
 .button{font-family:var(--body);font-weight:600;background:var(--jade)}
 /* hero */
@@ -52,7 +51,6 @@ header{background:var(--deep)!important;box-shadow:0 0 0 100vmax var(--deep)!imp
 header nav a,header .lang,header .lang i{color:#fff}
 header nav a:hover{color:#cdf0c0}
 header nav a[aria-current],header nav a.active{border-bottom:2px solid var(--terra)}
-.logo svg *{fill:#fff}
 .lang{background:var(--glass);border:0;backdrop-filter:blur(8px)}
 .lang b{background:#fff;color:var(--deep)}
 body:has(.hero-immersive) header{background:transparent!important;box-shadow:none!important}
@@ -109,3 +107,50 @@ main>section.pagehero h1{max-width:980px!important;font-size:clamp(34px,4.6vw,68
 .bcard h2,.bcard.big h2,.mainpost h2,.card h2,.spot h3,.writing h3,.posts h2{font-family:var(--display)!important;font-weight:700;letter-spacing:0}
 main>section.hero-immersive{min-height:min(100vh,860px)}
 @media(max-width:760px){main>section.pagehero{padding:56px 20px 40px!important}}
+
+/* ===== ROUND 2: one shape language, one type system, logo fixed ===== */
+:root{--serif:Figtree,Arial,sans-serif;--r-pill:999px}
+/* logo: currentColor drives wordmark + leaf outline; star keeps one warm colour everywhere */
+.logo,.logo-svg{color:#fff}
+.logo-svg .lg-star,.logo svg .lg-star{fill:#f2c46d!important}
+/* type: Baloo 800 for h1, 700 for h2-h4; Figtree for everything that was Georgia/Arial */
+h1{font-family:var(--display)!important;font-weight:800!important}
+h2,h3,h4{font-family:var(--display)!important;font-weight:700!important}
+.sc-body h2,.article-body h2,.sitemap h2,.journey h3,.sc-steps b,.sc-stats em,.cv-role,.about h2,.about h3{font-family:var(--display)!important;font-style:normal!important}
+.article-body article,.article-body article p,.article-body li,.article-heading>p,.article-body blockquote,.sc-body blockquote,.sc-body p,.sc-body li,.about p,.story-text,.story-text p,.prince-inner,.prince-cite,.cv-intro,.cv-hero p,.cv-paper,.cv-paper *{font-family:var(--body)!important}
+.article-body blockquote,.sc-body blockquote{font-style:normal!important;font-weight:600;border-left:4px solid var(--jade);border-radius:0 16px 16px 0;background:var(--wash);padding:18px 24px}
+/* labels: one style, one colour */
+.kicker,.card>small,.bcard small,.writing small,.posts small,.spot>small,.mainpost small,.sc-hero dt,.article-by,.casehero span,.full-footer b{font:500 11.5px ui-monospace,"SFMono-Regular",Menlo,monospace!important;letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
+.pagehero .kicker,.pagehero small,.close label,.full-footer b{color:#cdf0c0!important}
+/* shapes: every control is a pill, every card/media is 20px */
+.button,button.button,.button.secondary,.close a,.studiotop button,.filters button,.filters button b,a.lang,button.lang,a.lang b,a.lang i,button.lang b,button.lang i,.lang,.to-top,.art>span,.art>i,.menu,.tag,.pill{border-radius:var(--r-pill)!important}
+.art,.card .art,.spot,.window,.mock,.life-tile,.bcard img,.bcard,.hero-art,.project-photo,.article-hero>img,.article-image img,.sc-cover,.sc-body img,.sc-ph,.lost-card,.callout,.mainpost,.cv-lock-card,.cv-paper,.full-footer .logo-mark,figure img,.window *,.mock *{border-radius:var(--r-card)!important}
+.window *,.mock *{border-radius:inherit!important}
+input,textarea,select{border-radius:16px!important}
+/* case study + article heroes get the same painterly band as other inner pages */
+.sc-hero,.article-hero{width:100%!important;max-width:none!important;margin:0!important;padding:72px max(24px,calc((100vw - 860px)/2)) 40px!important;color:#fff;background:linear-gradient(rgba(8,38,12,.5),rgba(8,38,12,.72)),url(/assets/hero-bao-loc.webp) center/cover}
+.article-hero{background-image:linear-gradient(rgba(8,38,12,.5),rgba(8,38,12,.72)),url(/assets/hero-hue.webp)}
+.sc-hero h1,.sc-hero>p,.sc-hero dd,.article-hero h1,.article-hero p,.article-heading h1,.article-heading>p{color:#fff}
+.sc-hero .kicker,.sc-hero dt,.article-hero .kicker,.article-by{color:#cdf0c0!important}
+.sc-hero dl{border-color:rgba(255,255,255,.3)}
+/* footer: drop the old star pattern */
+.full-footer::before,.full-footer::after{content:none!important;background:none!important;animation:none!important}
+/* chat widget corners match */
+jason-widget{--button-radius:999px;--icon-button-radius:999px}
+
+/* ===== case study cards + covers: painterly images, text over image ===== */
+.card .art{position:relative;height:clamp(240px,26vw,340px);background:var(--deep);padding:0;overflow:hidden}
+.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0!important;transition:transform .6s}
+.card:hover .art img{transform:scale(1.05)}
+.card .art>i{z-index:2;right:16px;top:16px;width:42px;height:42px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#fff;border:0;border-radius:999px!important}
+.spot{position:relative;overflow:hidden;background:var(--deep)!important;color:#fff;min-height:460px}
+.spot .project-photo{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important;margin:0;transform:none;box-shadow:none;z-index:0;transition:transform .6s}
+.spot:hover .project-photo{transform:scale(1.04)}
+.spot::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(8,38,12,.15) 30%,rgba(8,38,12,.82));pointer-events:none}
+.spot>small,.spot h3,.spot p{position:relative;z-index:2;color:#fff!important}
+.spot>small{align-self:flex-start;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:7px 14px;border-radius:999px;color:#fff!important}
+.spot h3{margin-top:auto;font-size:clamp(24px,2.4vw,32px)}
+.spot p{max-width:46ch;font-size:15px;opacity:.92;margin:8px 0 0}
+.sc-cover{border-radius:var(--r-card)!important;box-shadow:0 24px 55px rgba(18,58,34,.18)}
+.hero-immersive .kicker{font:800 18px var(--display)!important;letter-spacing:.08em!important;color:#fff!important}
+.sc-hero .kicker,.sc-hero .kicker *,.article-hero .kicker,.article-hero .kicker *{color:#cdf0c0!important}
