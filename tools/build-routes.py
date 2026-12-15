@@ -46,7 +46,7 @@ for name in ('about','404'):
 VI_TEXT=[('>About<','>Giới thiệu<'),('>Work<','>Dự án<'),('>Contact<','>Liên hệ<'),('>Sitemap<','>Sơ đồ trang<'),
  ('<b>EXPLORE</b>','<b>KHÁM PHÁ</b>'),('<b>CONNECT</b','<b>KẾT NỐI</b'),('<b>CONTACT</b','<b>LIÊN HỆ</b'),
  ('Jade Share, home','Jade Share, trang chủ'),
- ('AI Product Owner & AI Growth Advisor<br />Based in Vietnam · Working\n          across SEA','AI Product Owner & Cố vấn tăng trưởng AI<br />Sống tại Việt Nam · Làm việc khắp Đông Nam Á'),
+ ('AI Product Owner & AI Growth Advisor<br />Based in Vietnam · Working\n          globally','AI Product Owner & Cố vấn tăng trưởng AI<br />Sống tại Việt Nam · Làm việc trên toàn cầu'),
  ('Built with curiosity, in Vietnam.','Làm bằng sự tò mò, tại Việt Nam.')]
 def localize(lang,p):
     s=shell
