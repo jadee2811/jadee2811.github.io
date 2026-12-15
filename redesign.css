@@ -26,16 +26,86 @@ main>section.hero-immersive{width:100%;max-width:none;min-height:100vh;margin:0;
 /* headings sitewide */
 h1,h2,.spot h3{font-family:var(--display)}
 h1 em,h2 em{font-family:var(--display);font-style:normal}
-/* hero slideshow: 5 places, 8s each, pure CSS so it survives SPA routing and prerender */
+/* hero slideshow: 11 places, 8s each, pure CSS so it survives SPA routing and prerender */
 main>section.hero-immersive{position:relative;overflow:hidden;isolation:isolate;background:#1f4d1c url(/assets/hero-dak-lak.webp) center/cover}
 .hero-slides{position:absolute;inset:0;z-index:-2}
-.hero-slides i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:hs-fade 40s infinite;animation-delay:calc(var(--i)*8s - 1s)}
+.hero-slides i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:hs-fade 88s infinite;animation-delay:calc(var(--i)*8s - 1s)}
 
 .hero-immersive::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,38,12,.32),rgba(8,38,12,.6))}
-@keyframes hs-fade{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
+@keyframes hs-fade{0%{opacity:0}1.8%{opacity:1}9.1%{opacity:1}10.9%{opacity:0}100%{opacity:0}}
 .hero-place{position:absolute;left:max(24px,4vw);bottom:28px;z-index:2;height:34px;min-width:220px;font:600 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.hero-place span{position:absolute;left:0;bottom:0;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);white-space:nowrap;opacity:0;animation:hs-fade 40s infinite;animation-delay:calc(var(--i)*8s - 1s)}
+.hero-place span{position:absolute;left:0;bottom:0;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);white-space:nowrap;opacity:0;animation:hs-fade 88s infinite;animation-delay:calc(var(--i)*8s - 1s)}
 .hero-place span::before{content:"● ";color:#cdf0c0}
 
 @media(max-width:760px){.hero-place{bottom:90px;left:16px}}
 @media(prefers-reduced-motion:reduce){.hero-slides i,.hero-place span{animation:none}.hero-slides i:not(:first-child),.hero-place span:not(:first-child){display:none}}
+
+/* ===== STAGING: whole-site restyle (tokens first, then components) ===== */
+:root{--paper:#f4f8f1;--ink:#10281a;--muted:#53695a;--jade:#1d6b34;--wash:#e0efd9;--line:#cfe0c8;--terra:#c9791f;--terra-wash:#f8e6cc;--deep:#123a22;--glass:rgba(255,255,255,.2);--r-control:999px;--r-media:20px;--r-card:20px}
+body{background:var(--paper);color:var(--ink);font-family:var(--body)}
+/* headings */
+h1,h2,h3,.pagehero h1,.casehero h1,.contact h1,.close h2,.intro h2,.about h2{font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+h1 em,h2 em,.pagehero em,.contact em,.close em,.about em{font-family:var(--display);font-style:normal;color:var(--jade)}
+.kicker,label,.spot>small,.card>small,.writing small,.posts small,.art>span,.strip,.full-footer b{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:.14em;color:var(--jade)}
+/* header on inner pages: deep green bar, white text, old logo kept (recoloured white) */
+header{background:var(--deep)!important;box-shadow:0 0 0 100vmax var(--deep)!important;color:#fff}
+header nav a,header .lang,header .lang i{color:#fff}
+header nav a:hover{color:#cdf0c0}
+header nav a[aria-current],header nav a.active{border-bottom:2px solid var(--terra)}
+.logo svg *{fill:#fff}
+.lang{background:var(--glass);border:0;backdrop-filter:blur(8px)}
+.lang b{background:#fff;color:var(--deep)}
+body:has(.hero-immersive) header{background:transparent!important;box-shadow:none!important}
+header nav.open{background:var(--deep)!important;border-color:rgba(255,255,255,.15)}
+header nav.open a{color:#fff!important}
+/* buttons: pill, one solid primary, one glass secondary */
+.button,button.button,.studiotop button{border-radius:999px;background:var(--jade);color:#fff;font-weight:600;padding:14px 28px;box-shadow:none;border:0;transition:transform .2s,background .2s}
+.button:hover{background:#155327;transform:translateY(-1px)}
+.button.secondary,.button.alt{background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--jade);backdrop-filter:blur(6px)}
+.more{border:0;border-bottom:0;padding:0;margin-top:20px;font-weight:600;color:var(--jade)}
+.more::after{content:" ›"}
+.close a{border-radius:999px;border:0;background:#fff;color:var(--deep);padding:16px 32px;font-weight:600}
+.close a:hover{background:#e3f3dc;color:var(--deep)}
+.filters button{border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:9px 18px;font-weight:500}
+.filters button.active,.filters button:hover{background:var(--jade);color:#fff;border-color:var(--jade)}
+input,textarea,select{border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:14px 18px}
+input:focus,textarea:focus{outline:0;border-color:var(--jade);box-shadow:0 0 0 4px rgba(29,107,52,.15)}
+/* page banners: painterly band like the hero */
+main>section.pagehero{width:100%;max-width:none;margin:0;padding:80px max(24px,calc((100vw - 1180px)/2)) 64px;color:#fff;border:0;
+ background:linear-gradient(rgba(8,38,12,.45),rgba(8,38,12,.7)),url(/assets/hero-dak-lak.webp) center 40%/cover}
+.pagehero h1,.pagehero p,.pagehero .kicker{color:#fff}.pagehero h1{text-transform:uppercase;font-size:clamp(36px,5vw,72px)}
+.pagehero h1 em{color:#cdf0c0}
+main>section.casehero{background:linear-gradient(rgba(8,38,12,.5),rgba(8,38,12,.72)),url(/assets/hero-bao-loc.webp) center/cover;color:#fff}
+.casehero h1,.casehero span,.casehero b{color:#fff}
+.sc-hero h1,.article-hero h1{color:var(--ink)}.sc-hero .kicker,.article-hero .kicker{color:var(--jade)!important}
+.sc-body h2,.article-body h2,.sc-body h3,.article-body h3{font-family:var(--display)!important;font-weight:700}
+/* cards, tiles, media */
+.card .art,.art,.spot,.bcard,.life-tile,.callout,.mainpost,.cv-paper,.cv-lock-card,.window,.mock,figure img,.article-body img{border-radius:var(--r-card)}
+.card,.bcard,.spot,.life-tile{transition:transform .25s,box-shadow .25s}
+.card:hover,.bcard:hover,.spot:hover,.life-tile:hover{transform:translateY(-4px)}
+.card:hover .art,.bcard:hover,.spot:hover{box-shadow:0 24px 50px rgba(18,58,34,.18)}
+.about{background:var(--wash)}
+.about li{border-color:var(--line)}
+.callout{background:var(--wash)}.pending{border-left-color:var(--terra)}
+.strip{border-color:var(--line)}.strip i{background:var(--terra)}
+.writing a{border-color:var(--line)}.writing a:hover h3{color:var(--jade)}
+/* closing band + footer */
+.close{background:var(--deep);color:#fff;background-image:linear-gradient(rgba(18,58,34,.82),rgba(18,58,34,.9)),url(/assets/hero-hue.webp);background-size:cover;background-position:center}
+.close label{color:#cdf0c0}.close h2 em{color:#cdf0c0}
+.full-footer{background:var(--deep);color:#e6f2df;box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
+.full-footer a{color:#e6f2df}.full-footer a:hover{color:#fff}.full-footer b{color:#cdf0c0}
+.full-footer p,.footer-bottom,.footer-bottom *{color:#a9c4b1}
+.to-top{border-radius:999px;background:var(--jade);color:#fff}
+::selection{background:#cdf0c0;color:var(--deep)}
+@media(max-width:760px){main>section.pagehero{padding:56px 20px 44px}}
+/* fixes after first review */
+header nav a,header nav a.active,header nav a[aria-current]{color:#fff!important}
+h1 em,h2 em,h3 em{font-family:var(--display)!important;font-style:normal!important}
+.pagehero .kicker,.pagehero label,.pagehero small,.pagehero [class*=kicker]{color:#cdf0c0!important}
+.lead,[class*=lead],blockquote,.prince-cite,.standfirst{font-family:var(--body)!important}
+main>section.pagehero{padding:80px max(24px,calc((100vw - 1180px)/2)) 64px!important;border:0!important}
+main>section.pagehero:has(+ .blog-top),main>section.pagehero:has(+ .section .filters){padding-top:64px!important;padding-bottom:44px!important}
+main>section.pagehero h1{max-width:980px!important;font-size:clamp(34px,4.6vw,68px)!important;line-height:1.05!important}
+.bcard h2,.bcard.big h2,.mainpost h2,.card h2,.spot h3,.writing h3,.posts h2{font-family:var(--display)!important;font-weight:700;letter-spacing:0}
+main>section.hero-immersive{min-height:min(100vh,860px)}
+@media(max-width:760px){main>section.pagehero{padding:56px 20px 40px!important}}
