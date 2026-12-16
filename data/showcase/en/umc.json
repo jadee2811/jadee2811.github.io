@@ -44,7 +44,7 @@
     },
     {
       "type": "image",
-      "src": "/assets/umc-homepages.svg",
+      "src": "/assets/case-art-umc-homepages.webp",
       "alt": "Illustration: the three UMC homepages",
       "caption": "Illustration: the three UMC homepages"
     },
@@ -117,7 +117,7 @@
     },
     {
       "type": "image",
-      "src": "/assets/umc-library-chatbot.svg",
+      "src": "/assets/case-art-umc-library-chatbot.webp",
       "alt": "Illustration: the Health Library and AI chatbot",
       "caption": "Illustration: the Health Library and AI chatbot"
     },
@@ -131,7 +131,7 @@
     },
     {
       "type": "image",
-      "src": "/assets/umc-marketing-flow.svg",
+      "src": "/assets/case-art-umc-marketing-flow.webp",
       "alt": "Illustration: a marketing report or the three-layer flow",
       "caption": "Illustration: a marketing report or the three-layer flow"
     },
