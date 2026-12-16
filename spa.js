@@ -187,6 +187,18 @@ document.addEventListener('click',e=>{
   e.preventDefault();render(u.pathname+u.search+u.hash,{push:true});
 });
 addEventListener('popstate',()=>render(location.pathname+location.search+location.hash,{scroll:false}));
+/* hero slider (3 slides, dots) + a random banner picture per section */
+(()=>{let last=0;
+ const show=(i)=>{const h=document.querySelector('.hero-slides');if(!h)return;const g=(s)=>[...document.querySelectorAll(s)];
+  [['.hero-slides i'],['.hero-place span'],['.hero-dots button']].forEach(([s])=>g(s).forEach((e,n)=>e.classList.toggle('on',n===i)))};
+ const idx=()=>{const a=[...document.querySelectorAll('.hero-slides i')];return a.findIndex(e=>e.classList.contains('on'))};
+ document.addEventListener('click',e=>{const b=e.target.closest('.hero-dots button');if(!b)return;last=Date.now();show(+b.dataset.i)});
+ setInterval(()=>{if(document.hidden||Date.now()-last<12000)return;const n=document.querySelectorAll('.hero-slides i').length;if(n>1)show((idx()+1)%n)},6500);
+ const POOL={work:['hcmc','hanoi','hangzhou'],blog:['bao-loc','bhutan','da-nang'],about:['hawaii','egypt','bhutan'],cv:['hangzhou','da-nang'],contact:['hawaii','da-nang']},ALL=['bao-loc','hawaii','hanoi','hcmc','da-nang','hangzhou','bhutan','egypt'];
+ window.__banner=()=>{const seg=location.pathname.replace(/^\/vi(?=\/|$)/,'').split('/').filter(Boolean)[0]||'',p=POOL[seg]||ALL,k=p[Math.floor(Math.random()*p.length)];
+  document.querySelectorAll('.pagehero,.casehero,.sc-hero,.article-heading').forEach(e=>e.style.setProperty('--bn','url(/assets/hero-'+k+'.webp)'))};
+ new MutationObserver(()=>{window.__banner()}).observe(document.querySelector('main')||document.body,{childList:true});
+})();
 render(location.pathname+location.search+location.hash);
 })();
 
