@@ -2,6 +2,17 @@
 
 Source of truth: `style.css` (tokens in `:root`), pages built by `tools/build-routes.py` from `tools/shell.html` and `pages/*.html`. This file says what exists and how to use it. When you need something new, add a token or component here first.
 
+## 0. Staging redesign (branch `staging`): painterly, immersive
+This section overrides sections 1-3 where they conflict. The implementation is `redesign.css`, loaded after `style.css`; deleting that link restores the old look. Only the logo is kept from the old identity.
+- Mood: immersive, hand-painted, calm. Hero is a full-bleed painterly illustration slideshow of places Jade loves (Dak Lak, Hue, Bao Loc, Hawaii, Singapore, Hanoi, Ho Chi Minh City, Da Nang, Hangzhou, Bhutan, Egypt), 8s each, pure CSS, one location chip bottom-left. Images: `assets/hero-*.webp` (1920px) and `assets/card-*.webp` (900px).
+- Colour tokens: paper `#f4f8f1`, ink `#10281a`, jade `#1d6b34`, deep `#123a22` (header, footer, closing band), wash `#e0efd9`, line `#cfe0c8`, accent amber `#c9791f` (active nav underline, dots).
+- Type: Baloo 2 800 for headlines (uppercase on hero and page banners), Figtree for body, mono for kickers and labels. Emphasis words are jade, not italic serif.
+- Shape: buttons, chips, language switch and back-to-top are pills (999px). Cards, media and mockups 20px. Inputs 16px.
+- Buttons: one solid jade or white pill per view; secondary is a glass pill (translucent white with blur) or the `.more` text link with a trailing chevron.
+- Header: transparent over the home hero, deep green bar on every other page; the logo is the old one recoloured white.
+- Page banners (`.pagehero`): full-bleed painterly band with white text.
+- Motion: slideshow and hover lifts only; both stop under `prefers-reduced-motion`.
+
 ## 1. Principles
 1. Calm and literate: warm paper background, deep jade ink, one warm accent. Large serif-italic emphasis words inside sans headlines.
 2. Square-ish, never pill: controls use a 6px corner, media uses 8px.

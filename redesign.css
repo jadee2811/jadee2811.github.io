@@ -1,0 +1,358 @@
+@import url("https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap");
+/* Redesign branch: immersive painterly style (Dak Lak). Overrides style.css on top of it. */
+:root{--display:"Baloo 2",Arial,sans-serif;--body:Figtree,Arial,sans-serif}
+body{font-family:var(--body)}
+/* header floats over the home hero */
+body:has(.hero-immersive) header{position:absolute;left:0;right:0;top:0;z-index:50;color:#fff;margin:auto;background:transparent;box-shadow:none;clip-path:none}
+body:has(.hero-immersive) .menu{background-color:rgba(255,255,255,.2);border:0;color:#fff;border-radius:99px}
+body:has(.hero-immersive) header nav.open a{color:var(--ink)}
+body:has(.hero-immersive) header nav a,body:has(.hero-immersive) .lang,body:has(.hero-immersive) .lang i{color:#fff}
+body:has(.hero-immersive) .lang{background:rgba(255,255,255,.2);border:0;backdrop-filter:blur(8px)}
+.lang,.button,.more,.filters button{border-radius:99px}
+.button{font-family:var(--body);font-weight:600;background:var(--jade)}
+/* hero */
+main>section.hero-immersive{width:100%;max-width:none;min-height:100vh;margin:0;padding:140px 24px 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
+}
+.hero-immersive .hero-copy{max-width:900px;display:flex;flex-direction:column;align-items:center}
+.hero-immersive .kicker{color:#fff;font:800 20px var(--display);letter-spacing:.08em;display:block}
+.hero-immersive .kicker small{display:none}
+.hero-immersive h1{font:800 clamp(38px,5.4vw,80px)/1.02 var(--display);letter-spacing:-.01em;text-transform:uppercase;color:#fff;margin:22px 0;text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.hero-immersive h1 em{font-family:var(--display);font-style:normal;color:#cdf0c0}
+.hero-immersive .hero-foot{align-items:center;text-align:center}
+.hero-immersive .hero-foot p{color:#fff;font-size:18px;max-width:540px}
+.hero-immersive .button{background:#fff;color:#12361a;padding:15px 30px;box-shadow:none}
+.hero-immersive .button:hover{background:#e3f3dc}
+@media(max-width:760px){body:has(.hero-immersive) header{padding:0 16px}main>section.hero-immersive{padding-top:110px}}
+/* headings sitewide */
+h1,h2,.spot h3{font-family:var(--display)}
+h1 em,h2 em{font-family:var(--display);font-style:normal}
+/* hero slideshow: 11 places, 8s each, pure CSS so it survives SPA routing and prerender */
+main>section.hero-immersive{position:relative;overflow:hidden;isolation:isolate;background:#1f4d1c url(/assets/hero-dak-lak.webp) center/cover}
+.hero-slides{position:absolute;inset:0;z-index:-2}
+.hero-slides i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:hs-fade 88s infinite;animation-delay:calc(var(--i)*8s - 1s)}
+
+.hero-immersive::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,38,12,.32),rgba(8,38,12,.6))}
+@keyframes hs-fade{0%{opacity:0}1.8%{opacity:1}9.1%{opacity:1}10.9%{opacity:0}100%{opacity:0}}
+.hero-place{position:absolute;left:max(24px,4vw);bottom:28px;z-index:2;height:34px;min-width:220px;font:600 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.hero-place span{position:absolute;left:0;bottom:0;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);white-space:nowrap;opacity:0;animation:hs-fade 88s infinite;animation-delay:calc(var(--i)*8s - 1s)}
+.hero-place span::before{content:"● ";color:#cdf0c0}
+
+@media(max-width:760px){.hero-place{bottom:90px;left:16px}}
+@media(prefers-reduced-motion:reduce){.hero-slides i,.hero-place span{animation:none}.hero-slides i:not(:first-child),.hero-place span:not(:first-child){display:none}}
+
+/* ===== STAGING: whole-site restyle (tokens first, then components) ===== */
+:root{--paper:#f4f8f1;--ink:#10281a;--muted:#53695a;--jade:#1d6b34;--wash:#e0efd9;--line:#cfe0c8;--terra:#c9791f;--terra-wash:#f8e6cc;--deep:#123a22;--glass:rgba(255,255,255,.2);--r-control:999px;--r-media:20px;--r-card:20px}
+body{background:var(--paper);color:var(--ink);font-family:var(--body)}
+/* headings */
+h1,h2,h3,.pagehero h1,.casehero h1,.contact h1,.close h2,.intro h2,.about h2{font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+h1 em,h2 em,.pagehero em,.contact em,.close em,.about em{font-family:var(--display);font-style:normal;color:var(--jade)}
+.kicker,label,.spot>small,.card>small,.writing small,.posts small,.art>span,.strip,.full-footer b{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:.14em;color:var(--jade)}
+/* header on inner pages: deep green bar, white text, old logo kept (recoloured white) */
+header{background:var(--deep)!important;box-shadow:0 0 0 100vmax var(--deep)!important;color:#fff}
+header nav a,header .lang,header .lang i{color:#fff}
+header nav a:hover{color:#cdf0c0}
+header nav a[aria-current],header nav a.active{border-bottom:2px solid var(--terra)}
+.lang{background:var(--glass);border:0;backdrop-filter:blur(8px)}
+.lang b{background:#fff;color:var(--deep)}
+body:has(.hero-immersive) header{background:transparent!important;box-shadow:none!important}
+header nav.open{background:var(--deep)!important;border-color:rgba(255,255,255,.15)}
+header nav.open a{color:#fff!important}
+/* buttons: pill, one solid primary, one glass secondary */
+.button,button.button,.studiotop button{border-radius:999px;background:var(--jade);color:#fff;font-weight:600;padding:14px 28px;box-shadow:none;border:0;transition:transform .2s,background .2s}
+.button:hover{background:#155327;transform:translateY(-1px)}
+.button.secondary,.button.alt{background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--jade);backdrop-filter:blur(6px)}
+.more{border:0;border-bottom:0;padding:0;margin-top:20px;font-weight:600;color:var(--jade)}
+.close a{border-radius:999px;border:0;background:#fff;color:var(--deep);padding:16px 32px;font-weight:600}
+.close a:hover{background:#e3f3dc;color:var(--deep)}
+.filters button{border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:9px 18px;font-weight:500}
+.filters button.active,.filters button:hover{background:var(--jade);color:#fff;border-color:var(--jade)}
+input,textarea,select{border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:14px 18px}
+input:focus,textarea:focus{outline:0;border-color:var(--jade);box-shadow:0 0 0 4px rgba(29,107,52,.15)}
+/* page banners: painterly band like the hero */
+main>section.pagehero{width:100%;max-width:none;margin:0;padding:80px max(24px,calc((100vw - 1180px)/2)) 64px;color:#fff;border:0;
+ background:linear-gradient(rgba(8,38,12,.45),rgba(8,38,12,.7)),var(--bn,url(/assets/hero-dak-lak.webp)) center 40%/cover}
+.pagehero h1,.pagehero p,.pagehero .kicker{color:#fff}.pagehero h1{text-transform:uppercase;font-size:clamp(36px,5vw,72px)}
+.pagehero h1 em{color:#cdf0c0}
+main>section.casehero{background:linear-gradient(rgba(8,38,12,.5),rgba(8,38,12,.72)),var(--bn,url(/assets/hero-bao-loc.webp)) center/cover;color:#fff}
+.casehero h1,.casehero span,.casehero b{color:#fff}
+.sc-hero h1,.article-hero h1{color:var(--ink)}.sc-hero .kicker,.article-hero .kicker{color:var(--jade)!important}
+.sc-body h2,.article-body h2,.sc-body h3,.article-body h3{font-family:var(--display)!important;font-weight:700}
+/* cards, tiles, media */
+.card .art,.art,.spot,.bcard,.life-tile,.callout,.mainpost,.cv-paper,.cv-lock-card,.window,.mock,figure img,.article-body img{border-radius:var(--r-card)}
+.card,.bcard,.spot,.life-tile{transition:transform .25s,box-shadow .25s}
+.card:hover,.bcard:hover,.spot:hover,.life-tile:hover{transform:translateY(-4px)}
+.card:hover .art,.bcard:hover,.spot:hover{box-shadow:0 24px 50px rgba(18,58,34,.18)}
+.about{background:var(--wash)}
+.about li{border-color:var(--line)}
+.callout{background:var(--wash)}.pending{border-left-color:var(--terra)}
+.strip{border-color:var(--line)}.strip i{background:var(--terra)}
+.writing a{border-color:var(--line)}.writing a:hover h3{color:var(--jade)}
+/* closing band + footer */
+.close{background:var(--deep);color:#fff;background-image:linear-gradient(rgba(18,58,34,.82),rgba(18,58,34,.9)),url(/assets/hero-hue.webp);background-size:cover;background-position:center}
+.close label{color:#cdf0c0}.close h2 em{color:#cdf0c0}
+.full-footer{background:var(--deep);color:#e6f2df;box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
+.full-footer a{color:#e6f2df}.full-footer a:hover{color:#fff}.full-footer b{color:#cdf0c0}
+.full-footer p,.footer-bottom,.footer-bottom *{color:#a9c4b1}
+.to-top{border-radius:999px;background:var(--jade);color:#fff}
+::selection{background:#cdf0c0;color:var(--deep)}
+@media(max-width:760px){main>section.pagehero{padding:56px 20px 44px}}
+/* fixes after first review */
+header nav a,header nav a.active,header nav a[aria-current]{color:#fff!important}
+h1 em,h2 em,h3 em{font-family:var(--display)!important;font-style:normal!important}
+.pagehero .kicker,.pagehero label,.pagehero small,.pagehero [class*=kicker]{color:#cdf0c0!important}
+.lead,[class*=lead],blockquote,.prince-cite,.standfirst{font-family:var(--body)!important}
+main>section.pagehero{padding:80px max(24px,calc((100vw - 1180px)/2)) 64px!important;border:0!important}
+main>section.pagehero:has(+ .blog-top),main>section.pagehero:has(+ .section .filters){padding-top:64px!important;padding-bottom:44px!important}
+main>section.pagehero h1{max-width:980px!important;font-size:clamp(34px,4.6vw,68px)!important;line-height:1.05!important}
+.bcard h2,.bcard.big h2,.mainpost h2,.card h2,.spot h3,.writing h3,.posts h2{font-family:var(--display)!important;font-weight:700;letter-spacing:0}
+main>section.hero-immersive{min-height:min(100vh,860px)}
+@media(max-width:760px){main>section.pagehero{padding:56px 20px 40px!important}}
+
+/* ===== ROUND 2: one shape language, one type system, logo fixed ===== */
+:root{--serif:Figtree,Arial,sans-serif;--r-pill:999px}
+/* logo: currentColor drives wordmark + leaf outline; star keeps one warm colour everywhere */
+.logo,.logo-svg{color:#fff}
+.logo-svg .lg-star,.logo svg .lg-star{fill:#f2c46d!important}
+/* type: Baloo 800 for h1, 700 for h2-h4; Figtree for everything that was Georgia/Arial */
+h1{font-family:var(--display)!important;font-weight:800!important}
+h2,h3,h4{font-family:var(--display)!important;font-weight:700!important}
+.sc-body h2,.article-body h2,.sitemap h2,.journey h3,.sc-steps b,.sc-stats em,.cv-role,.about h2,.about h3{font-family:var(--display)!important;font-style:normal!important}
+.article-body article,.article-body article p,.article-body li,.article-heading>p,.article-body blockquote,.sc-body blockquote,.sc-body p,.sc-body li,.about p,.story-text,.story-text p,.prince-inner,.prince-cite,.cv-intro,.cv-hero p,.cv-paper,.cv-paper *{font-family:var(--body)!important}
+.article-body blockquote,.sc-body blockquote{font-style:normal!important;font-weight:600;border-left:4px solid var(--jade);border-radius:0 16px 16px 0;background:var(--wash);padding:18px 24px}
+/* labels: one style, one colour */
+.kicker,.card>small,.bcard small,.writing small,.posts small,.spot>small,.mainpost small,.sc-hero dt,.article-by,.casehero span,.full-footer b{font:500 11.5px ui-monospace,"SFMono-Regular",Menlo,monospace!important;letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
+.pagehero .kicker,.pagehero small,.close label,.full-footer b{color:#cdf0c0!important}
+/* shapes: every control is a pill, every card/media is 20px */
+.button,button.button,.button.secondary,.close a,.studiotop button,.filters button,.filters button b,a.lang,button.lang,a.lang b,a.lang i,button.lang b,button.lang i,.lang,.to-top,.art>span,.art>i,.menu,.tag,.pill{border-radius:var(--r-pill)!important}
+.art,.card .art,.spot,.window,.mock,.life-tile,.bcard img,.bcard,.hero-art,.project-photo,.article-hero>img,.article-image img,.sc-cover,.sc-body img,.sc-ph,.lost-card,.callout,.mainpost,.cv-lock-card,.cv-paper,.full-footer .logo-mark,figure img,.window *,.mock *{border-radius:var(--r-card)!important}
+.window *,.mock *{border-radius:inherit!important}
+input,textarea,select{border-radius:16px!important}
+/* case study + article heroes get the same painterly band as other inner pages */
+.sc-hero,.article-hero{width:100%!important;max-width:none!important;margin:0!important;padding:72px max(24px,calc((100vw - 860px)/2)) 40px!important;color:#fff;background:linear-gradient(rgba(8,38,12,.5),rgba(8,38,12,.72)),var(--bn,url(/assets/hero-bao-loc.webp)) center/cover}
+.article-hero{background-image:linear-gradient(rgba(8,38,12,.5),rgba(8,38,12,.72)),var(--bn,url(/assets/hero-hue.webp))}
+.sc-hero h1,.sc-hero>p,.sc-hero dd,.article-hero h1,.article-hero p,.article-heading h1,.article-heading>p{color:#fff}
+.sc-hero .kicker,.sc-hero dt,.article-hero .kicker,.article-by{color:#cdf0c0!important}
+.sc-hero dl{border-color:rgba(255,255,255,.3)}
+/* footer: drop the old star pattern */
+.full-footer::before,.full-footer::after{content:none!important;background:none!important;animation:none!important}
+/* chat widget corners match */
+jason-widget{--button-radius:999px;--icon-button-radius:999px}
+
+/* ===== case study cards + covers: painterly images, text over image ===== */
+.card .art{position:relative;height:clamp(240px,26vw,340px);background:var(--deep);padding:0;overflow:hidden}
+.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0!important;transition:transform .6s}
+.card:hover .art img{transform:scale(1.05)}
+.card .art>i{z-index:2;right:16px;top:16px;width:42px;height:42px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#fff;border:0;border-radius:999px!important}
+.spot{position:relative;overflow:hidden;background:var(--deep)!important;color:#fff;min-height:460px}
+.spot .project-photo{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important;margin:0;transform:none;box-shadow:none;z-index:0;transition:transform .6s}
+.spot:hover .project-photo{transform:scale(1.04)}
+.spot::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(8,38,12,.15) 30%,rgba(8,38,12,.82));pointer-events:none}
+.spot>small,.spot h3,.spot p{position:relative;z-index:2;color:#fff!important}
+.spot>small{align-self:flex-start;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:7px 14px;border-radius:999px;color:#fff!important}
+.spot h3{margin-top:auto;font-size:clamp(24px,2.4vw,32px)}
+.spot p{max-width:46ch;font-size:15px;opacity:.92;margin:8px 0 0}
+.sc-cover{border-radius:var(--r-card)!important;box-shadow:0 24px 55px rgba(18,58,34,.18)}
+.hero-immersive .kicker{font:800 18px var(--display)!important;letter-spacing:.08em!important;color:#fff!important}
+.sc-hero .kicker,.sc-hero .kicker *,.article-hero .kicker,.article-hero .kicker *{color:#cdf0c0!important}
+
+/* ===== ROUND 3: one weight scale =====
+ h1 800 | h2-h4 + emphasis 700 | lead/quote 500 | body 400 | UI (nav, button, chip) 600 | mono labels 500 */
+:root{--mono:"Spline Sans Mono",ui-monospace,Menlo,monospace}
+h1,h1 em,h1 b,h1 strong{font-weight:800!important}
+h2,h3,h4,h2 em,h3 em,h4 em,h2 b,h3 b,.pagehero em,.close em,.about em,.intro em,.contact em,.sc-steps b,.sc-stats em,.sc-body b.num{font-weight:700!important;font-family:var(--display)!important;font-style:normal!important}
+em{font-style:normal}
+.lead,p.lead,.about .lead,.article-heading>p,.sc-hero>p,.pagehero p,.cv-intro,.story-text .lead,.sign-line,blockquote,.prince-cite,.life-head p{font-weight:500!important;font-style:normal!important}
+.sc-body b,.about b{font-style:normal}
+body,p,li,dd,td,.writing span{font-weight:400}
+nav a,.button,.more,.filters button,.lang,.lang b,.lang i,.close a,.menu,.to-top,button.button,.tag{font-weight:600!important}
+figcaption,.sc-cap{font-weight:500!important}
+.kicker,label,small,.art>span,.strip,.strip span,.full-footer b,.sc-hero dt,.casehero span,.casehero b,.article-by,.filters button b,.card>small,.bcard small,.writing small,.posts small,.spot>small,.mainpost small,.row.head,.article-body aside b,.life-tile small,.cv-role label{font-family:var(--mono)!important;font-weight:500!important;font-style:normal!important}
+.hero-immersive .kicker{font-family:var(--display)!important;font-weight:800!important}
+.hero-place{font-family:var(--body);font-weight:600}
+/* arrows: text arrow only, never doubled */
+.more::after,.more::before{content:none!important}
+/* about page leftovers */
+.journey>li>b{font-family:var(--mono)!important;font-weight:500!important;font-style:normal!important;letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
+.about-values li>b{font-family:var(--display)!important;font-weight:700!important;font-style:normal!important;color:var(--jade)}
+.more-in em,.more-in em *{font-family:var(--display)!important;font-weight:700!important;font-style:normal!important}
+
+/* ===== ROUND 4: project thumbnails = brand colour + logo + project name (no illustrations) ===== */
+:is(.card,.spot){--tb:#fff;--tf:var(--ink)}
+:is(.card,.spot)[href$="/viettel-store"]{--tb:#ee0033;--tf:#fff}
+:is(.card,.spot)[href$="/media-mart"]{--tb:#e30613;--tf:#fff}
+:is(.card,.spot)[href$="/jungle-boss"]{--tb:#123a22;--tf:#fff}
+:is(.card,.spot)[href$="/truong-son"]{--tb:#5a3a22;--tf:#fff}
+:is(.card,.spot)[href$="/umc-ai"]{--tb:#e0efd9;--tf:var(--ink)}
+/* Work grid: art + title share one cell */
+.card{display:grid;grid-template-columns:1fr;position:relative;border-radius:var(--r-card);overflow:hidden;background:var(--tb);color:var(--tf);box-shadow:inset 0 0 0 1.5px var(--line)}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(18,58,34,.16),inset 0 0 0 1.5px var(--line)}
+.card .art,.card h2{grid-area:1/1}
+.card .art{background:transparent!important;height:clamp(230px,24vw,310px);border-radius:0!important}
+.card h2{align-self:end;position:relative;z-index:2;margin:0;padding:0 28px 26px;font-size:clamp(22px,2.2vw,28px);line-height:1.15;color:var(--tf);max-width:92%}
+.card .art img.logo-thumb,.spot img.logo-thumb{position:absolute;inset:auto;left:28px;top:28px;width:auto;height:38px;max-width:55%;object-fit:contain;object-position:left center;border-radius:0!important;transform:none!important;box-shadow:none}
+.card .art img.logo-thumb[src*="rang-dong"]{height:54px}
+.card .art img.logo-thumb[src*="umc"]{height:48px}
+.card .art .wm,.spot .wm{position:absolute;left:28px;top:26px;font:800 24px/1.1 var(--display);letter-spacing:.01em;color:var(--tf);max-width:60%}
+.card .art>i{background:color-mix(in srgb,var(--tf) 14%,transparent)!important;color:var(--tf)!important;backdrop-filter:none}
+.card:hover .art img{transform:none}
+/* Home featured */
+.spot{background:var(--tb)!important;color:var(--tf);box-shadow:inset 0 0 0 1.5px var(--line);min-height:400px}
+.spot::after{content:none!important}
+.spot>small{background:color-mix(in srgb,var(--tf) 14%,transparent)!important;backdrop-filter:none;color:var(--tf)!important;position:absolute;right:28px;top:28px;margin:0}
+.spot h3,.spot p{color:var(--tf)!important}
+.spot h3{margin-top:auto}
+.spot img.logo-thumb{z-index:2}.spot .wm{z-index:2}
+/* thumbnail fixes */
+.card .art::before,.card .art::after{content:none!important;display:none!important}
+.card .art>span.wm,.spot>span.wm{font-family:var(--display)!important;font-weight:800!important;letter-spacing:.01em!important;text-transform:none!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;font-size:26px!important;line-height:1.1;color:var(--tf)!important;width:auto;height:auto}
+.card .art img.logo-thumb[src*="viettel"],.spot img.logo-thumb[src*="viettel"]{height:30px}
+.card .art img.logo-thumb[src*="umc"],.spot img.logo-thumb[src*="umc"]{height:60px}
+.card .art img.logo-thumb[src*="media-mart"]{height:28px}
+.card .art img.logo-thumb[src*="money-forward"]{height:40px}
+.spot{padding:28px}
+.spot>small{position:relative!important;right:auto!important;top:auto!important;align-self:flex-start;margin-top:auto!important;margin-bottom:14px}
+.spot h3{margin-top:0!important}
+.spot img.logo-thumb,.spot .wm{position:absolute;left:28px;top:28px}
+
+/* ===== ROUND 5: article hero = banner for heading only, cover image sits below on paper ===== */
+.article-hero{background:none!important;padding:0!important;color:var(--ink)}
+.article-hero .article-heading{width:100%!important;max-width:none!important;margin:0!important;padding:56px max(24px,calc((100vw - 860px)/2)) 48px!important;color:#fff;background:linear-gradient(rgba(8,38,12,.5),rgba(8,38,12,.74)),var(--bn,url(/assets/hero-hue.webp)) center/cover}
+.article-hero .article-heading h1{color:#fff!important;text-transform:none;font-size:clamp(32px,4.4vw,56px)!important;line-height:1.08!important;margin:14px 0 16px!important;max-width:820px}
+.article-hero .article-heading>p{color:#fff!important;font-style:normal!important;font-weight:500!important;font-size:clamp(17px,1.8vw,21px)!important;max-width:680px;opacity:.95}
+.article-hero .article-heading label,.article-hero .article-heading .article-by{color:#cdf0c0!important}
+.article-hero .crumbs,.article-hero .crumbs a{color:#fff!important;font-family:var(--mono)!important;font-weight:500!important;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.article-hero>img{display:block;width:min(860px,calc(100% - 48px))!important;margin:32px auto 0!important;max-height:340px!important;aspect-ratio:auto!important;object-fit:cover;border-radius:var(--r-card)!important}
+@media(max-width:760px){.article-hero .article-heading{padding:40px 20px 32px!important}.article-hero>img{width:calc(100% - 32px)!important;max-height:220px!important}}
+/* mobile menu button visible on the dark header */
+body:not(:has(.hero-immersive)) header .menu{filter:invert(1) brightness(1.6);border-radius:999px}
+
+/* ===== ROUND 5b: case study pages: banner carries the title; painterly cover hidden; label readable ===== */
+.sc-cover{display:none!important}
+main>section.sc-hero{padding:64px max(24px,calc((100vw - 860px)/2)) 48px!important}
+.sc-hero>label,.sc-hero label{color:#cdf0c0!important;font-family:var(--mono)!important;font-weight:500!important}
+.sc-hero h1{color:#fff!important;font-size:clamp(32px,4.4vw,56px)!important;line-height:1.08!important;margin:14px 0 16px!important;text-transform:none}
+.sc-hero dd{color:#fff!important}
+.sc-hero dt{color:#cdf0c0!important}
+
+/* ===== ROUND 6: header floats over any page that opens with a painterly banner; article covers uncropped ===== */
+body:has(#view>.pagehero:first-child) header,body:has(#view>.sc-hero:first-child) header,body:has(#view>.article-hero:first-child) header,body:has(main>section.pagehero:first-child) header,body:has(main>section.sc-hero:first-child) header,body:has(main>section.article-hero:first-child) header{position:absolute!important;left:0;right:0;top:0;z-index:50;margin:auto;background:transparent!important;box-shadow:none!important;clip-path:none!important}
+body:has(main>section.pagehero:first-child) header nav.open,body:has(main>section.sc-hero:first-child) header nav.open,body:has(main>section.article-hero:first-child) header nav.open{background:var(--deep)!important}
+main>section.pagehero:first-child{padding-top:150px!important}
+main>section.sc-hero:first-child{padding-top:140px!important}
+main>section.article-hero:first-child .article-heading{padding-top:130px!important}
+@media(max-width:760px){main>section.pagehero:first-child{padding-top:110px!important}main>section.sc-hero:first-child{padding-top:106px!important}main>section.article-hero:first-child .article-heading{padding-top:100px!important}}
+/* soft shade at top of banners so nav stays readable */
+main>section.pagehero:first-child,main>section.sc-hero:first-child,main>section.article-hero:first-child .article-heading{background-image:linear-gradient(rgba(8,38,12,.55),rgba(8,38,12,.4) 30%,rgba(8,38,12,.72)),var(--banner,var(--bn,url(/assets/hero-dak-lak.webp)))!important}
+main>section.sc-hero:first-child{--banner:url(/assets/hero-bao-loc.webp)}
+main>section.article-hero:first-child .article-heading{--banner:url(/assets/hero-hue.webp)}
+/* article cover: show the whole illustration */
+.article-hero>img{width:min(760px,calc(100% - 48px))!important;max-height:none!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important}
+main>section.pagehero.pagehero.pagehero:first-child{padding-top:150px!important}
+@media(max-width:760px){main>section.pagehero.pagehero.pagehero:first-child{padding-top:112px!important}}
+/* case pages: the hidden cover div is first-child, so match the banner as first section */
+body:has(main>section.sc-hero:first-of-type) header{position:absolute!important;left:0;right:0;top:0;z-index:50;margin:auto;background:transparent!important;box-shadow:none!important;clip-path:none!important}
+body:has(main>section.sc-hero:first-of-type) header nav.open{background:var(--deep)!important}
+main>section.sc-hero:first-of-type{padding-top:140px!important;background-image:linear-gradient(rgba(8,38,12,.55),rgba(8,38,12,.4) 30%,rgba(8,38,12,.72)),var(--bn,url(/assets/hero-bao-loc.webp))!important}
+@media(max-width:760px){main>section.sc-hero:first-of-type{padding-top:106px!important}}
+/* case pages are wrapped in a div: match by .sc-hero itself */
+body:has(.sc-hero) header{position:absolute!important;left:0;right:0;top:0;z-index:50;margin:auto;background:transparent!important;box-shadow:none!important;clip-path:none!important}
+body:has(.sc-hero) header nav.open{background:var(--deep)!important}
+.sc-hero.sc-hero{padding-top:140px!important;background-image:linear-gradient(rgba(8,38,12,.55),rgba(8,38,12,.4) 30%,rgba(8,38,12,.72)),var(--bn,url(/assets/hero-bao-loc.webp))!important}
+@media(max-width:760px){.sc-hero.sc-hero{padding-top:106px!important}}
+/* Vietnamese: the mono fonts mis-draw stacked tone marks (ế ộ ữ), so labels use Figtree there */
+html:lang(vi){--mono:Figtree,Arial,sans-serif}
+html:lang(vi) .kicker,html:lang(vi) label,html:lang(vi) small,html:lang(vi) .strip,html:lang(vi) .art>span,html:lang(vi) .sc-hero dt,html:lang(vi) .article-by,html:lang(vi) .full-footer b,html:lang(vi) .journey>li>b,html:lang(vi) .crumbs a,html:lang(vi) .hero-place{letter-spacing:.1em!important;font-weight:600!important}
+
+/* ===== ROUND 7: project thumbnails get a soft comic-style gradient + halftone dots (pure CSS, no illustration) ===== */
+:is(.card,.spot){--g1:#ffffff;--g2:#dff1e6;--dot:rgba(18,58,34,.16)}
+:is(.card,.spot)[href$="/umc"]{--g1:#ffffff;--g2:#d6ecff;--dot:rgba(30,100,190,.20)}
+:is(.card,.spot)[href$="/umc-ai"]{--g1:#eaf6e2;--g2:#b9dfd0;--dot:rgba(18,90,60,.20)}
+:is(.card,.spot)[href$="/money-forward"]{--g1:#ffffff;--g2:#ffe2bd;--dot:rgba(226,117,15,.24)}
+:is(.card,.spot)[href$="/rang-dong"]{--g1:#ffffff;--g2:#ffd6d1;--dot:rgba(227,30,36,.20)}
+:is(.card,.spot)[href$="/viettel-store"]{--g1:#ff3a66;--g2:#c40030;--dot:rgba(255,255,255,.22)}
+:is(.card,.spot)[href$="/media-mart"]{--g1:#ff4338;--g2:#a8000c;--dot:rgba(255,255,255,.22)}
+:is(.card,.spot)[href$="/jungle-boss"]{--g1:#2a8a52;--g2:#0b2b19;--dot:rgba(255,255,255,.16)}
+:is(.card,.spot)[href$="/truong-son"]{--g1:#a8743d;--g2:#35200f;--dot:rgba(255,255,255,.16)}
+.card,.spot{background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 100%)!important}
+.card::before,.spot::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(circle,var(--dot) 1.3px,transparent 1.9px) 0 0/11px 11px;
+ -webkit-mask-image:linear-gradient(120deg,transparent 35%,#000 100%);mask-image:linear-gradient(120deg,transparent 35%,#000 100%)}
+.card .art,.card h2,.spot>*{position:relative}
+.card .art{z-index:1}.card h2{z-index:2}
+.spot img.logo-thumb,.spot .wm{position:absolute}
+.card .art img.logo-thumb,.card .art .wm{position:absolute}
+/* soft light bloom on the opposite corner for depth */
+.card::after,.spot::after{content:""!important;position:absolute;left:-20%;top:-30%;width:70%;height:90%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);opacity:.6}
+.spot>small,.spot h3,.spot p{z-index:2}
+
+/* ===== ROUND 8: Little Prince doodle on the right ===== */
+.about-prince{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,360px);align-items:center;gap:clamp(24px,5vw,72px)}
+.about-prince .prince-inner{grid-column:1;grid-row:1}
+.prince-fig{grid-column:2;grid-row:1;position:relative;z-index:1}
+.prince-fig svg{width:100%;height:auto;display:block;animation:prince-float 6s ease-in-out infinite}
+@keyframes prince-float{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.prince-fig svg{animation:none}}
+@media(max-width:760px){.about-prince{grid-template-columns:1fr}.prince-fig{grid-column:1;grid-row:2;max-width:260px;margin:8px auto 0}}
+
+/* painterly Little Prince: image replaces the SVG doodle, edges blend into the section */
+.prince-fig img{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.28);animation:prince-float 7s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.prince-fig img{animation:none}}
+
+/* ===== ROUND 9: Life Library tiles are doodle + painterly images ===== */
+.life-tile img{width:100%;height:100%;display:block;object-fit:cover}
+.life-tile figcaption{background:linear-gradient(transparent,rgba(255,255,255,.35))!important}
+.life-tile.dark figcaption{background:linear-gradient(transparent,rgba(0,0,0,.25))!important;color:#fff}
+.life-tile:hover img{transform:scale(1.04)}
+.life-tile img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+
+/* ===== ROUND 10: project cards go doodle + painterly: watercolour wash, paper grain, hand-drawn sparkles (still no illustration) ===== */
+:is(.card,.spot){--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%2310281a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 22l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Cpath d='M86 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M64 18q10-8 20 0t20 0' /%3E%3Cpath d='M18 92q8 6 16 0' /%3E%3Ccircle cx='96' cy='34' r='2.2'/%3E%3C/svg%3E");--spo:.35;--bd:color-mix(in srgb,var(--g2),#10281a 38%)}
+:is(.card,.spot)[href$="/viettel-store"],:is(.card,.spot)[href$="/media-mart"],:is(.card,.spot)[href$="/jungle-boss"],:is(.card,.spot)[href$="/truong-son"]{--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 22l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3Cpath d='M86 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M64 18q10-8 20 0t20 0' /%3E%3Cpath d='M18 92q8 6 16 0' /%3E%3Ccircle cx='96' cy='34' r='2.2'/%3E%3C/svg%3E");--spo:.5;--bd:rgba(255,255,255,.35)}
+:is(.card,.spot)[href$="/viettel-store"]{--g1:#f2667f;--g2:#c93a58}
+:is(.card,.spot)[href$="/media-mart"]{--g1:#f2705f;--g2:#b8353a}
+:is(.card,.spot)[href$="/jungle-boss"]{--g1:#4f9a6a;--g2:#1c4a32}
+:is(.card,.spot)[href$="/truong-son"]{--g1:#b98650;--g2:#59391f}
+.card,.spot{
+ --a:color-mix(in srgb,var(--g2),#fff 40%);--b:color-mix(in srgb,var(--g2),#000 14%);
+ background:radial-gradient(55% 65% at 88% 16%,var(--a),transparent 72%),radial-gradient(60% 70% at 6% 98%,var(--b),transparent 70%),radial-gradient(45% 55% at 45% 45%,var(--g1),transparent 82%),var(--g2)!important;
+ border:1.5px solid var(--bd)!important;border-radius:24px 20px 26px 21px/21px 26px 20px 24px!important}
+.card::before,.spot::before{
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ -webkit-mask-image:none;mask-image:none;opacity:.22;mix-blend-mode:multiply}
+.card::after,.spot::after{left:auto!important;top:14%!important;right:5%;width:30%!important;height:46%!important;
+ background:var(--sp) center/contain no-repeat!important;opacity:var(--spo)!important}
+:is(.card,.spot)[href$="/umc-ai"]{--g1:#d9f2e4;--g2:#7fc6a8;--bd:color-mix(in srgb,#7fc6a8,#10281a 40%)}
+.card::after,.spot::after{top:30%!important;height:38%!important;width:28%!important}
+
+/* ===== ROUND 11: cards kept plain until a reference is found: soft solid brand gradient, no dots, grain, sparkles ===== */
+.card::before,.spot::before,.card::after,.spot::after{content:none!important;display:none!important}
+.card,.spot{background:linear-gradient(160deg,var(--g1),var(--g2))!important;border:0!important;border-radius:20px!important}
+
+/* ===== ROUND 12: rounded arrow icon replaces the sharp ↗ glyph ===== */
+.ar{display:inline-block;flex:none;width:1em;height:1em;margin-left:.4em;vertical-align:-.14em;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8.5 7H17v8.5'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M8.5 7H17v8.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.card>i .ar,.spot>i .ar,.card .art>i .ar{margin:0;width:.9em;height:.9em;vertical-align:middle}
+.btn,.pill,a.btn,.close a,.hero a,button{align-items:center}
+
+
+/* ===== ROUND 13: hero = 3 slides with dot navigation; other banners get a random place per section; 3-line headline ===== */
+.hero-slides i{animation:none!important;opacity:0;transition:opacity 1.2s ease}
+.hero-slides i.on{opacity:1}
+.hero-place span{animation:none!important;opacity:0;transition:opacity .6s ease}
+.hero-place span.on{opacity:1}
+.hero-dots{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;display:flex;gap:10px;align-items:center}
+.hero-dots button{appearance:none;border:0;padding:0;width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s,background .3s}
+.hero-dots button:hover{background:rgba(255,255,255,.8)}
+.hero-dots button.on{width:30px;background:#fff}
+.hero-dots button:focus-visible{outline:2px solid #cdf0c0;outline-offset:3px}
+@media(max-width:760px){.hero-dots{bottom:44px}}
+.hero-immersive .hero-copy{max-width:1120px}
+.hero-immersive h1{font-size:clamp(32px,4.4vw,66px);text-wrap:balance}
+@media(max-width:760px){.hero-immersive h1{font-size:clamp(30px,8.4vw,40px)}}
+@media(min-width:761px){.hero-immersive .hero-copy{max-width:940px}.hero-immersive h1{font-size:clamp(34px,4.2vw,62px)}}
+
+/* ===== ROUND 14: blog cards: hover affects the cover only, never the text block ===== */
+.bcard,.bcard:hover{box-shadow:none!important;background:transparent!important;transform:none!important;border-radius:0}
+.bcard img{transition:transform .3s,box-shadow .3s}
+.bcard:hover img{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,58,34,.18)}
