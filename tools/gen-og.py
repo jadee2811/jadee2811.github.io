@@ -24,6 +24,24 @@ def img(rel): return 'file://' + os.path.join(ROOT, rel)
 
 LOGO = f'<img class="logo" src="{img("assets/logo-white.svg")}">'
 
+PAGES = {
+ 'about': ('hawaii', 'About Jade', 'Someone of many trades, living on Earth fully.'),
+ 'cv': ('da-nang', 'CV', 'Bui Thi Bich Ngoc (Jade) · AI Product Manager / Product Owner'),
+ 'work': ('hcmc', 'Selected work', 'Digital platforms and AI systems for healthcare, retail, technology and tourism.'),
+ 'blog': ('bao-loc', 'Blog', 'Notes on building products, applying AI and making systems work.'),
+ 'contact': ('hue', "Let's talk", 'Curious about something? Get in touch with Jade.'),
+}
+if len(sys.argv) > 1 and sys.argv[1] == 'pages':
+    only = True
+else:
+    only = False
+for slug, (bg, title, sub) in PAGES.items():
+    shot('page-' + slug, f'''<style>body{{background:linear-gradient(rgba(8,38,12,.35),rgba(8,38,12,.7)),url({img("assets/hero-"+bg+".webp")}) center/cover}}
+.c{{position:absolute;left:64px;right:64px;top:50%;transform:translateY(-50%)}}p{{font:500 28px/1.4 Figtree;margin-top:18px;opacity:.95;max-width:900px}}h1{{font-size:84px}}</style>{LOGO}
+<div class="c"><h1>{html.escape(title)}</h1><p>{html.escape(sub)}</p></div><div class="kick">jadeshare.space</div>''')
+if only:
+    print('pages done'); sys.exit(0)
+
 # default (home/about/...)
 shot('default', f'''<style>body{{background:linear-gradient(rgba(8,38,12,.35),rgba(8,38,12,.68)),url({img("assets/hero-dak-lak.webp")}) center/cover}}
 .c{{position:absolute;left:64px;right:64px;top:50%;transform:translateY(-50%)}}h1 em{{font-style:normal;color:#cdf0c0}}

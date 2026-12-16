@@ -9,31 +9,31 @@
     "title": "About Jade (Bích Ngọc) | AI Product Owner",
     "description": "Jade, Bích Ngọc: curious since childhood, now an AI Product Owner living life fully. Her story, career journey and the many corners of a life.",
     "label": "About",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-about.png"
   },
   "/cv": {
     "title": "CV | Jade (Bui Thi Bich Ngoc), AI Product Manager",
     "description": "Jade's CV: AI Product Manager and Product Owner with 5+ years across digital product, UX and AI deployment. Experience, impact, skills and a PDF to download.",
     "label": "CV",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-cv.png"
   },
   "/work": {
     "title": "Selected Work | Jade, AI Product Owner",
     "description": "Selected digital platforms and AI solutions across healthcare, retail, technology, tourism and enterprise operations, from web platforms to AI assistants.",
     "label": "Work",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-work.png"
   },
   "/blog": {
     "title": "Blog | Field Notes on AI Product | Jade",
     "description": "Field notes on product, AI adoption, delivery and practical operating systems from Jade, an AI Product Owner and Growth Advisor.",
     "label": "Blog",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-blog.png"
   },
   "/contact": {
     "title": "Contact Jade | AI Product & Growth",
     "description": "Contact Jade to discuss AI products, digital transformation, growth strategy and practical operating systems for real business problems.",
     "label": "Contact",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-contact.png"
   },
   "/sitemap": {
     "title": "Sitemap | Jade AI Product Owner",

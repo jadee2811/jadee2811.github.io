@@ -9,31 +9,31 @@
     "title": "Giới thiệu Jade (Bích Ngọc) | AI Product Owner",
     "description": "Jade, Bích Ngọc: tò mò từ nhỏ, nay là AI Product Owner sống trọn vẹn. Câu chuyện, hành trình sự nghiệp và nhiều góc khác của một cuộc sống.",
     "label": "Giới thiệu",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-about.png"
   },
   "/cv": {
     "title": "CV | Jade (Bùi Thị Bích Ngọc), AI Product Manager",
     "description": "CV của Jade: AI Product Manager và Product Owner, hơn 5 năm làm sản phẩm số, UX và triển khai AI. Kinh nghiệm, kết quả, kỹ năng và bản PDF để tải.",
     "label": "CV",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-cv.png"
   },
   "/work": {
     "title": "Dự án tiêu biểu | Jade, AI Product Owner",
     "description": "Các nền tảng số và giải pháp AI tiêu biểu trong y tế, bán lẻ, công nghệ, du lịch và vận hành doanh nghiệp, từ nền tảng web đến trợ lý AI.",
     "label": "Dự án",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-work.png"
   },
   "/blog": {
     "title": "Blog | Ghi chép thực tế về AI Product | Jade",
     "description": "Ghi chép thực tế về sản phẩm, ứng dụng AI, triển khai và hệ thống vận hành thực tiễn từ Jade, AI Product Owner và Growth Advisor.",
     "label": "Blog",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-blog.png"
   },
   "/contact": {
     "title": "Liên hệ Jade | AI Product & tăng trưởng",
     "description": "Liên hệ Jade để trao đổi về sản phẩm AI, chuyển đổi số, chiến lược tăng trưởng và hệ thống vận hành thực tiễn cho bài toán kinh doanh thật.",
     "label": "Liên hệ",
-    "image": "assets/og/default.png"
+    "image": "assets/og/page-contact.png"
   },
   "/sitemap": {
     "title": "Sơ đồ trang | Jade AI Product Owner",
