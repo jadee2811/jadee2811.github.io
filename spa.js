@@ -63,11 +63,12 @@ image:b=>'<figure>'+(b.src?'<img src="'+esc(b.src)+'" alt="'+esc(b.alt||b.captio
 embed:b=>'<div class="sc-embed"><iframe src="'+esc(b.src)+'" loading="lazy" allowfullscreen></iframe></div>',
 link:b=>'<p><a class="more" href="'+esc(b.href)+'">'+esc(b.text)+' →</a></p>'};
 const REL={umc:['UMC Digital Health Platform','umc-web','health','web'],'money-forward':['Money Forward Vietnam Digital Experience','money-forward','tech','web'],'jungle-boss':['Jungle Boss Adventure Travel Experience','jungle-boss','travel','web'],'truong-son':['Trường Sơn Online Auction Platform','truong-son','auction','web'],'viettel-store':['Viettel Store AI Sales Advisor','viettel-store','viettel','ai'],'rang-dong':['Rạng Đông AI-Assisted Dealer Commerce','rang-dong','rangdong','ai'],'media-mart':['MediaMart AI Sales & Customer Service','media-mart','media','ai']};
+const LOGO={umc:'logo-umc.webp','money-forward':'logo-money-forward.svg','viettel-store':'logo-viettel-store.png','rang-dong':'logo-rang-dong.png','media-mart':'logo-media-mart.png'},WM={'jungle-boss':'Jungle Boss','truong-son':'Đấu giá Trường Sơn'};
 function related(slug,L){
   const me=REL[slug];if(!me)return'';const keys=Object.keys(REL),same=keys.filter(k=>k!==slug&&REL[k][3]===me[3]);
   const i=keys.indexOf(slug),order=same.slice().sort((a,b)=>((keys.indexOf(a)-i+keys.length)%keys.length)-((keys.indexOf(b)-i+keys.length)%keys.length));
   const pick=order.slice(0,2);if(!pick.length)return'';
-  return '<section class="sc-related"><label>'+T[L].related+'</label><div class="cards">'+pick.map(k=>{const r=REL[k],nm=L==='vi'?REL_VI[k]:r[0];return '<a class="card" href="/work/'+k+'"><div class="art '+r[2]+'"><img src="assets/'+r[1]+'.svg" alt="'+esc(nm)+'" loading="lazy"><i><span class="ar" aria-hidden="true"></span></i></div><h2>'+esc(nm)+'</h2></a>'}).join('')+'</div></section>';
+  return '<section class="sc-related"><label>'+T[L].related+'</label><div class="cards">'+pick.map(k=>{const r=REL[k],nm=L==='vi'?REL_VI[k]:r[0];return '<a class="card" href="/work/'+k+'"><div class="art '+r[2]+'">'+(LOGO[k]?'<img class="logo-thumb" src="/assets/'+LOGO[k]+'" alt="" loading="lazy">':'<span class="wm">'+esc(WM[k])+'</span>')+'<i><span class="ar" aria-hidden="true"></span></i></div><h2>'+esc(nm)+'</h2></a>'}).join('')+'</div></section>';
 }
 async function showcase(slug,L){
   const d=await getJSON('/data/showcase/'+(L==='en'?'en/':'')+encodeURIComponent(slug)+'.json');
