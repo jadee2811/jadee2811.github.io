@@ -270,5 +270,14 @@ body.intro-lock{overflow:hidden}
   d.addEventListener('click',end);setTimeout(end,4900);
 })();
 
+/* project accordion (home): click a folded card to open it; arrows and dots move through the eight */
+(()=>{const set=(i)=>{const w=document.querySelector('.pa-wrap');if(!w)return;const a=[...w.querySelectorAll('.pa')];i=(i+a.length)%a.length;a.forEach((e,n)=>e.classList.toggle('on',n===i));w.querySelectorAll('.pa-dots button').forEach((e,n)=>e.classList.toggle('on',n===i))};
+ const cur=()=>[...document.querySelectorAll('.pa')].findIndex(e=>e.classList.contains('on'));
+ document.addEventListener('click',e=>{const pa=e.target.closest('.pa');if(pa&&!pa.classList.contains('on')){e.preventDefault();e.stopPropagation();set(+pa.dataset.i);return}
+  const d=e.target.closest('.pa-dots button');if(d){set(+d.dataset.i);return}
+  if(e.target.closest('.pa-prev')){set(cur()-1);return}if(e.target.closest('.pa-next')){set(cur()+1)}},true);
+ document.addEventListener('keydown',e=>{const pa=e.target.closest&&e.target.closest('.pa');if(pa&&!pa.classList.contains('on')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();set(+pa.dataset.i)}});
+})();
+
 /* mobile: language switch lives inside the hamburger menu */
 (()=>{const mq=matchMedia('(max-width:760px)');const place=()=>{const h=document.querySelector('header'),n=h&&h.querySelector('nav'),l=document.querySelector('.lang');if(!h||!n||!l)return;if(mq.matches){if(l.parentNode!==n)n.append(l)}else if(l.parentNode!==h)h.append(l)};place();mq.addEventListener('change',place);addEventListener('load',place);document.addEventListener('click',()=>setTimeout(place,50))})();
