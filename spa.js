@@ -225,7 +225,7 @@ const on=()=>{b.classList.toggle('show',scrollY>500);lab()};addEventListener('sc
   const d=document.createElement('div');d.id='intro';d.setAttribute('aria-hidden','true');
   d.innerHTML=`<svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="i-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f1c" stop-opacity=".9"/><stop offset=".6" stop-color="#0b2a2a" stop-opacity=".8"/><stop offset="1" stop-color="#14473c" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="i-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030811" stop-opacity=".98"/><stop offset=".6" stop-color="#061a1c" stop-opacity=".95"/><stop offset="1" stop-color="#0b2e27" stop-opacity=".9"/></linearGradient>
     <linearGradient id="i-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3d6"/><stop offset="1" stop-color="#f6f4ed"/></linearGradient>
     <radialGradient id="i-moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
     <mask id="i-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="800"><rect width="1440" height="800" fill="#fff"/><g transform="translate(720 400)"><path class="i-hole" d="${S4(1)}" fill="#000"/></g></mask>
@@ -239,7 +239,7 @@ const on=()=>{b.classList.toggle('show',scrollY>500);lab()};addEventListener('sc
   <g transform="translate(720 400)"><g class="i-corewrap"><path class="i-core" d="${S4(1)}" fill="#f2c46d"/></g></g>
   </svg>`;
   const css=document.createElement('style');css.textContent=`
-#intro{position:fixed;inset:0;z-index:2147483600;background:transparent;cursor:pointer;animation:i-out .5s ease 5.2s forwards}
+#intro{position:fixed;inset:0;z-index:2147483600;background:transparent;cursor:pointer;animation:i-out .4s ease 4.3s forwards}
 #intro svg{position:absolute;inset:0;width:100%;height:100%}
 #intro .i-st{animation:i-tw 2.4s ease-in-out infinite}
 #intro .i-tw4,#intro .i-blink,#intro .i-corewrap{transform-box:fill-box;transform-origin:center}
@@ -247,11 +247,11 @@ const on=()=>{b.classList.toggle('show',scrollY>500);lab()};addEventListener('sc
 #intro .i-blink{animation:i-blink 1.1s ease-in-out infinite;filter:drop-shadow(0 0 6px #f2c46d)}
 #intro .i-corewrap{animation:i-blink 1.3s ease-in-out infinite}
 #intro .i-glow{animation:i-gl 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-#intro .i-night{animation:i-nightout 1.8s ease-in 3.2s forwards}
-#intro .i-sky,#intro .i-forest{animation:i-fade 1.4s ease-in 3.8s forwards}
+#intro .i-night{animation:i-nightout 1.4s ease-in 2.9s forwards}
+#intro .i-sky,#intro .i-forest{animation:i-fade 1s ease-in 3.2s forwards}
 #intro .i-shoot{animation:i-shoot 2.4s cubic-bezier(.35,0,.55,1) .4s both;transform:translate(1010px,-40px)}
-#intro .i-hole{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:i-zoom 1.7s cubic-bezier(.65,0,.35,1) 3.4s forwards}
-#intro .i-core{transform-box:fill-box;transform-origin:center;transform:scale(0);filter:drop-shadow(0 0 12px #f2c46d);animation:i-core 1.6s ease-out 2.6s forwards}
+#intro .i-hole{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:i-zoom 1.3s cubic-bezier(.65,0,.35,1) 2.9s forwards}
+#intro .i-core{transform-box:fill-box;transform-origin:center;transform:scale(0);filter:drop-shadow(0 0 12px #f2c46d);animation:i-core 1.1s ease-out 2.3s forwards,i-coreout .35s ease-in 3.1s forwards}
 body.intro-lock{overflow:hidden}
 @keyframes i-tw{0%,100%{opacity:1}50%{opacity:.2}}
 @keyframes i-blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
@@ -262,11 +262,12 @@ body.intro-lock{overflow:hidden}
 @keyframes i-dawn{to{opacity:1}}
 @keyframes i-nightout{to{opacity:0}}
 @keyframes i-fade{to{opacity:0}}
+@keyframes i-coreout{to{opacity:0}}
 @keyframes i-out{to{opacity:0;visibility:hidden}}
 `;
   document.head.append(css);document.body.append(d);document.body.classList.add('intro-lock');
   const end=()=>{d.remove();css.remove();document.body.classList.remove('intro-lock')};
-  d.addEventListener('click',end);setTimeout(end,6000);
+  d.addEventListener('click',end);setTimeout(end,4900);
 })();
 
 /* mobile: language switch lives inside the hamburger menu */
