@@ -3,192 +3,192 @@
     "title": "Jade | AI Product Owner & Growth Advisor",
     "description": "Jade is an AI Product Owner and Growth Advisor shaping practical digital products, AI workflows and growth systems in Vietnam and Southeast Asia.",
     "label": "Home",
-    "image": "assets/og/default.png"
+    "image": "assets/og/default.jpg"
   },
   "/about": {
     "title": "About Jade (Bích Ngọc) | AI Product Owner",
     "description": "Jade, Bích Ngọc: curious since childhood, now an AI Product Owner living life fully. Her story, career journey and the many corners of a life.",
     "label": "About",
-    "image": "assets/og/page-about.png"
+    "image": "assets/og/page-about.jpg"
   },
   "/cv": {
     "title": "CV | Jade (Bui Thi Bich Ngoc), AI Product Manager",
     "description": "Jade's CV: AI Product Manager and Product Owner with 5+ years across digital product, UX and AI deployment. Experience, impact, skills and a PDF to download.",
     "label": "CV",
-    "image": "assets/og/page-cv.png"
+    "image": "assets/og/page-cv.jpg"
   },
   "/work": {
     "title": "Selected Work | Jade, AI Product Owner",
     "description": "Selected digital platforms and AI solutions across healthcare, retail, technology, tourism and enterprise operations, from web platforms to AI assistants.",
     "label": "Work",
-    "image": "assets/og/page-work.png"
+    "image": "assets/og/page-work.jpg"
   },
   "/blog": {
     "title": "Blog | Field Notes on AI Product | Jade",
     "description": "Field notes on product, AI adoption, delivery and practical operating systems from Jade, an AI Product Owner and Growth Advisor.",
     "label": "Blog",
-    "image": "assets/og/page-blog.png"
+    "image": "assets/og/page-blog.jpg"
   },
   "/contact": {
     "title": "Contact Jade | AI Product & Growth",
     "description": "Contact Jade to discuss AI products, digital transformation, growth strategy and practical operating systems for real business problems.",
     "label": "Contact",
-    "image": "assets/og/page-contact.png"
+    "image": "assets/og/page-contact.jpg"
   },
   "/sitemap": {
     "title": "Sitemap | Jade AI Product Owner",
     "description": "All pages on jadeshare.space in one place: About, selected work, showcase projects, field notes and contact.",
     "label": "Sitemap",
-    "image": "assets/og/default.png"
+    "image": "assets/og/default.jpg"
   },
   "/work/umc": {
     "title": "UMC: web, AI assistant and health marketing | Jade",
     "description": "Một dự án nhiều lớp trong cùng một bệnh viện: cổng thông tin web, trợ lý AI và Thư viện Sức khỏe, nền tảng marketing y tế cho UMC.",
     "label": "UMC",
-    "image": "assets/og/umc.png"
+    "image": "assets/og/umc.jpg"
   },
   "/work/money-forward": {
     "title": "Money Forward Vietnam: web tuyển dụng | Jade",
     "description": "Trải nghiệm số cho ứng viên Money Forward Vietnam, dựng quanh hành trình tuyển dụng và thương hiệu nhà tuyển dụng của một công ty fintech.",
     "label": "Money Forward Vietnam",
-    "image": "assets/og/money-forward.png"
+    "image": "assets/og/money-forward.jpg"
   },
   "/work/jungle-boss": {
     "title": "Jungle Boss: website tour Phong Nha | Jade",
     "description": "Website đa ngôn ngữ cho đơn vị tour mạo hiểm tại Phong Nha, cân bằng giữa cảm hứng khám phá và thông tin đặt tour thực tế.",
     "label": "Jungle Boss",
-    "image": "assets/og/jungle-boss.png"
+    "image": "assets/og/jungle-boss.jpg"
   },
   "/work/truong-son": {
     "title": "Đấu giá Trường Sơn: nền tảng đấu giá | Jade",
     "description": "Nền tảng đấu giá trực tuyến có quy trình chặt chẽ, tích hợp C06 và VNeID để xác thực người tham gia, thiết kế bởi Jade.",
     "label": "Đấu giá Trường Sơn",
-    "image": "assets/og/truong-son.png"
+    "image": "assets/og/truong-son.jpg"
   },
   "/work/viettel-store": {
     "title": "Viettel Store: trợ lý AI bán hàng | Jade",
     "description": "Trợ lý AI tư vấn bán hàng kết hợp live chat cho Viettel Store, phục vụ lượng khách rất lớn trong mùa đặt trước iPhone.",
     "label": "Viettel Store",
-    "image": "assets/og/viettel-store.png"
+    "image": "assets/og/viettel-store.jpg"
   },
   "/work/rang-dong": {
     "title": "Rạng Đông: trợ lý AI cho đại lý | Jade",
     "description": "Trợ lý AI hỗ trợ đại lý Rạng Đông tra cứu sản phẩm và đặt hàng trong hành trình mua hàng, với bàn giao thương mại rõ ràng.",
     "label": "Rạng Đông",
-    "image": "assets/og/rang-dong.png"
+    "image": "assets/og/rang-dong.jpg"
   },
   "/work/media-mart": {
     "title": "MediaMart: trợ lý AI bán hàng và CSKH | Jade",
     "description": "Trợ lý AI hỗ trợ bán hàng và chăm sóc khách hàng điện máy MediaMart, xử lý phản hồi đầu tiên và các ngoại lệ một cách nhất quán.",
     "label": "MediaMart",
-    "image": "assets/og/media-mart.png"
+    "image": "assets/og/media-mart.jpg"
   },
   "/blog/operating-model": {
     "title": "When AI Becomes Part of the Operating Model | Jade",
     "description": "Moving from isolated AI tools to systems embedded in daily customer operations: a field note on turning AI into an operating model.",
     "label": "When AI Becomes Part of the Operating Model",
-    "image": "assets/og/blog-operating-model.png"
+    "image": "assets/og/blog-operating-model.jpg"
   },
   "/blog/workflow": {
     "title": "Design the Workflow Before the Tool | Jade",
     "description": "A practical method for finding the decision, handoff and exception a product needs to serve, before choosing any AI tool or vendor.",
     "label": "Designing the workflow before choosing the tool",
-    "image": "assets/og/blog-workflow.png"
+    "image": "assets/og/blog-workflow.jpg"
   },
   "/blog/pilot": {
     "title": "What Makes an Enterprise AI Pilot Worth Scaling | Jade",
     "description": "A pilot should reduce uncertainty about an operating model, not only prove that a feature can work. Notes on judging an enterprise AI pilot.",
     "label": "What makes an enterprise pilot worth scaling",
-    "image": "assets/og/blog-pilot.png"
+    "image": "assets/og/blog-pilot.jpg"
   },
   "/blog/service": {
     "title": "Lessons from Shipping AI for Service Teams | Jade",
     "description": "In customer operations, AI adoption depends on the workflow around an answer as much as the answer itself. Lessons from real service teams.",
     "label": "Lessons from shipping AI for real service teams",
-    "image": "assets/og/blog-service.png"
+    "image": "assets/og/blog-service.jpg"
   },
   "/blog/ai-veterinary-clinics": {
     "title": "AI in Veterinary Clinics: From Lead Conversion to Customer Loyalty | Jade",
     "description": "How AI can turn veterinary leads into booked visits, rebooking and long-term loyalty, with examples from Southeast Asia.",
     "label": "AI in veterinary clinics",
-    "image": "assets/og/blog-ai-veterinary-clinics.png"
+    "image": "assets/og/blog-ai-veterinary-clinics.jpg"
   },
   "/blog/ai-travel-hospitality": {
     "title": "AI in SEA travel and hospitality: from booking to guest loyalty and growth | Jade",
     "description": "The opportunity is not a chatbot that answers more guest questions. It is connecting every interaction to the workflow behind the experience.",
     "label": "AI in SEA travel and hospitality: from booking to guest loyalty and growth",
-    "image": "assets/og/blog-ai-travel-hospitality.png"
+    "image": "assets/og/blog-ai-travel-hospitality.jpg"
   },
   "/blog/ai-automotive-retail": {
     "title": "AI in automotive retail: from vehicle sales to customer lifetime value | Jade",
     "description": "Buying a vehicle is rarely a one-time transaction. AI can sell, service, maintain and retain customers across the whole ownership lifecycle.",
     "label": "AI in automotive retail: from vehicle sales to customer lifetime value",
-    "image": "assets/og/blog-ai-automotive-retail.png"
+    "image": "assets/og/blog-ai-automotive-retail.jpg"
   },
   "/blog/ai-beauty-retail": {
     "title": "AI in beauty retail: from personalization to always-on growth | Jade",
     "description": "How can AI make every beauty decision more personal, every interaction more useful and every selling opportunity more scalable?",
     "label": "AI in beauty retail: from personalization to always-on growth",
-    "image": "assets/og/blog-ai-beauty-retail.png"
+    "image": "assets/og/blog-ai-beauty-retail.jpg"
   },
   "/blog/ai-consumer-electronics": {
     "title": "AI in consumer electronics retail: practical use cases from Southeast Asia | Jade",
     "description": "A purchase decision in consumer electronics is increasingly a decision problem, and AI becomes valuable when it turns an ambiguous need into a specific decision.",
     "label": "AI in consumer electronics retail: practical use cases from Southeast Asia",
-    "image": "assets/og/blog-ai-consumer-electronics.png"
+    "image": "assets/og/blog-ai-consumer-electronics.jpg"
   },
   "/blog/sea-retail-growth-scale": {
     "title": "How Southeast Asian retailers are rethinking growth at scale | Jade",
     "description": "Growth creates demand. Execution determines how much of that demand becomes value, and AI helps most when it removes a constraint already limiting growth.",
     "label": "How Southeast Asian retailers are rethinking growth at scale",
-    "image": "assets/og/blog-sea-retail-growth-scale.png"
+    "image": "assets/og/blog-sea-retail-growth-scale.jpg"
   },
   "/blog/ai-access-to-capability": {
     "title": "From AI access to AI capability: what retailers need to build for revenue growth | Jade",
     "description": "Having AI is not the same as having AI capability. The real question is where revenue leaks from the customer journey, and what capability fixes it.",
     "label": "From AI access to AI capability: what retailers need to build for revenue growth",
-    "image": "assets/og/blog-ai-access-to-capability.png"
+    "image": "assets/og/blog-ai-access-to-capability.jpg"
   },
   "/blog/revenue-vs-profit-growth": {
     "title": "Revenue growth doesn't always mean profit growth | Jade",
     "description": "Profit is created by operational decisions made before a customer reaches the checkout, and AI is an execution layer, not a growth strategy.",
     "label": "Revenue growth doesn't always mean profit growth",
-    "image": "assets/og/blog-revenue-vs-profit-growth.png"
+    "image": "assets/og/blog-revenue-vs-profit-growth.jpg"
   },
   "/blog/retail-sales-vs-profit": {
     "title": "Why growing retail sales doesn't always mean higher profits | Jade",
     "description": "Most retailers don't have a growth problem. They have an execution problem, and AI helps every store operate a little more like the best one.",
     "label": "Why growing retail sales doesn't always mean higher profits",
-    "image": "assets/og/blog-retail-sales-vs-profit.png"
+    "image": "assets/og/blog-retail-sales-vs-profit.jpg"
   },
   "/blog/revenue-ai-os": {
     "title": "AI is no longer the competitive advantage. Your Revenue AI OS is | Jade",
     "description": "The technology is no longer scarce. What separates winners is how they connect AI across the customer journey into one system.",
     "label": "AI is no longer the competitive advantage. Your Revenue AI OS is",
-    "image": "assets/og/blog-revenue-ai-os.png"
+    "image": "assets/og/blog-revenue-ai-os.jpg"
   },
   "/blog/ai-manufacturing-vietnam-sea": {
     "title": "AI in manufacturing across Vietnam and SEA: why it's no longer optional, it's business survival | Jade",
     "description": "Manufacturing is shifting from \"automated + manual\" to \"intelligent + adaptive\", and AI is becoming a strategic imperative, not just a tool.",
     "label": "AI in manufacturing across Vietnam and SEA: why it's no longer optional, it's business survival",
-    "image": "assets/og/blog-ai-manufacturing-vietnam-sea.png"
+    "image": "assets/og/blog-ai-manufacturing-vietnam-sea.jpg"
   },
   "/blog/sme-ai-perception-gap": {
     "title": "The perception gap: why AI should not scare SMEs | Jade",
     "description": "The belief that AI is only for large corporations is outdated. Affordable, user-friendly and scalable AI is now within reach of small and medium-sized businesses.",
     "label": "The perception gap: why AI should not scare SMEs",
-    "image": "assets/og/blog-sme-ai-perception-gap.png"
+    "image": "assets/og/blog-sme-ai-perception-gap.jpg"
   },
   "/blog/sme-affordable-ai-chatbots": {
     "title": "Why affordable AI chatbots can revolutionize your SME | Jade",
     "description": "Cloud-based, subscription-priced AI chatbots make AI a viable option for businesses of every size.",
     "label": "Why affordable AI chatbots can revolutionize your SME",
-    "image": "assets/og/blog-sme-affordable-ai-chatbots.png"
+    "image": "assets/og/blog-sme-affordable-ai-chatbots.jpg"
   },
   "/blog/sme-ai-implementation-challenges": {
     "title": "Overcoming common challenges of implementing AI | Jade",
     "description": "AI offers immense potential, but implementing it brings hurdles in security, integration, people and ROI. Here is how to navigate them.",
     "label": "Overcoming common challenges of implementing AI",
-    "image": "assets/og/blog-sme-ai-implementation-challenges.png"
+    "image": "assets/og/blog-sme-ai-implementation-challenges.jpg"
   }
 }

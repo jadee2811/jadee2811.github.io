@@ -18,7 +18,7 @@ R={'en':json.load(open(os.path.join(root,'data','routes.json'),encoding='utf8'))
    'vi':json.load(open(os.path.join(root,'data','routes.vi.json'),encoding='utf8'))}
 routes=R['en']
 today=datetime.date.today().isoformat()
-DEFAULT_IMG='assets/og/default.png'
+DEFAULT_IMG='assets/og/default.jpg'
 person={'@type':'Person','@id':site+'/#jade','name':'Jade','url':site+'/','jobTitle':'AI Product Owner and AI Growth Advisor','sameAs':['https://www.linkedin.com/in/jadeshare/','https://www.facebook.com/jadeshare.space/']}
 LOC={'en':'en_US','vi':'vi_VN'}
 def url_of(lang,p):

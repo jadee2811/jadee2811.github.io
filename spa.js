@@ -23,7 +23,7 @@ function canonical(url){let l=document.querySelector('link[rel="canonical"]');if
 function ld(data){let s=document.querySelector('script[type="application/ld+json"]');if(!s){s=document.createElement('script');s.type='application/ld+json';document.head.append(s)}s.textContent=JSON.stringify(data)}
 const person={'@type':'Person','@id':siteUrl+'/#jade',name:'Jade',url:siteUrl+'/',jobTitle:'AI Product Owner and AI Growth Advisor',sameAs:['https://www.linkedin.com/in/jadeshare/','https://www.facebook.com/jadeshare.space/']};
 function seo(fullPath,r,R){
-  if(!r)return;const L=langOf(fullPath),path=baseOf(fullPath),px=pre(L),url=siteUrl+(fullPath==='/vi'?'/vi/':fullPath),img=siteUrl+'/'+(r.image||'assets/og/default.png'),label=r.label||r.title,alt=label+' | Jade Share';
+  if(!r)return;const L=langOf(fullPath),path=baseOf(fullPath),px=pre(L),url=siteUrl+(fullPath==='/vi'?'/vi/':fullPath),img=siteUrl+'/'+(r.image||'assets/og/default.jpg'),label=r.label||r.title,alt=label+' | Jade Share';
   document.title=r.title;meta('meta[name="description"]','content',r.description);
   meta('meta[name="robots"]','content',r.noindex?'noindex,follow':'index,follow,max-image-preview:large,max-snippet:-1');
   [['og:title',r.title],['og:description',r.description],['og:type',path.startsWith('/blog/')?'article':'website'],['og:url',url],['og:image',img],['og:image:alt',alt],['og:site_name','Jade Share'],['og:locale',L==='vi'?'vi_VN':'en_US']].forEach(([k,v])=>meta('meta[property="'+k+'"]','content',v));
@@ -76,7 +76,7 @@ async function showcase(slug,L){
   return{html:'<div id="showcase">'+(d.cover?'<div class="sc-cover"><img src="'+esc(d.cover)+'" alt="'+esc(d.title)+'"></div>':'')+'<section class="sc-hero">'+'<label>'+esc(d.sector)+' · '+(d.kind==='personal'?T[L].personal:T[L].project)+'</label><h1>'+esc(d.title)+'</h1><p>'+esc(d.summary)+'</p>'
   +'<dl><div><dt>'+T[L].client+'</dt><dd>'+esc(d.client||'—')+'</dd></div><div><dt>'+T[L].role+'</dt><dd>'+esc(d.role)+'</dd></div><div><dt>'+T[L].year+'</dt><dd>'+esc(d.year)+'</dd></div></dl></section>'
   +'<section class="sc-body">'+d.blocks.map(b=>(BLOCKS[b.type]||(()=>''))(b)).join('')+'<p><a class="more" href="/work">'+T[L].back+'</a></p></section>'+related(slug,L)+'</div>',
-  seo:{title:d.seoTitle||(d.title+' | Jade'),description:d.seoDescription||d.summary,label:d.client||d.title,image:/\.(png|jpe?g|webp)$/i.test(d.cover||'')?d.cover.replace(/^\//,''):'assets/og/default.png',fallback:true}};
+  seo:{title:d.seoTitle||(d.title+' | Jade'),description:d.seoDescription||d.summary,label:d.client||d.title,image:/\.(png|jpe?g|webp)$/i.test(d.cover||'')?d.cover.replace(/^\//,''):'assets/og/default.jpg',fallback:true}};
 }
 async function caseStudy(slug,L){
   const d=(await getJSON(L==='vi'?'/data/content.vi.json':'/data/content.json')).cases[slug];if(!d)throw 0;

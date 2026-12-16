@@ -16,9 +16,12 @@ def shot(name, body):
     p = f'/tmp/og_{name}.html'
     open(p, 'w', encoding='utf8').write(BASE + body)
     out = os.path.join(ROOT, 'assets/og', name + '.png')
+    png = os.path.join(ROOT, 'assets/og', name + '.png')
     subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
                     '--virtual-time-budget=6000', '--window-size=1200,630', f'--screenshot={out}', 'file://' + p],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    from PIL import Image  # chat answer cards and some crawlers skip heavy images: keep each preview ~100-200 KB
+    Image.open(out).convert('RGB').save(out[:-4] + '.jpg', quality=82, optimize=True, progressive=True); os.remove(out)
 
 def img(rel): return 'file://' + os.path.join(ROOT, rel)
 
