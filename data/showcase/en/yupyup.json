@@ -1,0 +1,86 @@
+{
+  "slug": "yupyup",
+  "status": "published",
+  "template": "case-long",
+  "logo": "",
+  "cover": "/assets/yupyup/hero.webp",
+  "title": "YupYup: a voice-first English speaking app built on illustration and your own stories",
+  "kind": "company",
+  "sector": "EdTech · AI Learning",
+  "year": "2026–present",
+  "role": "Co-founder · Product & Growth",
+  "client": "YupYup (yupyup.me)",
+  "summary": "A product I co-founded with English teacher Hào Phan: turning the Make It Mine method into a listening-and-speaking app built on voice, illustration and the learner’s own stories.",
+  "seoTitle": "YupYup: voice-first English speaking app | Co-founded by Jade",
+  "blocks": [
+    {
+      "type": "button",
+      "text": "Try YupYup",
+      "href": "https://yupyup.me/"
+    },
+    {
+      "type": "heading",
+      "text": "1. Why we built YupYup"
+    },
+    {
+      "type": "paragraph",
+      "text": "YupYup started in the classroom of Hào Phan, an English teacher who tried a new approach through voice and everyday stories and saw clear breakthroughs. We wanted to turn that method into a product that reaches far more learners."
+    },
+    {
+      "type": "quote",
+      "text": "Not textbook English, but “YupYup, của mình” (“yours”): experienced, told and owned in your own way."
+    },
+    {
+      "type": "heading",
+      "text": "2. My role"
+    },
+    {
+      "type": "paragraph",
+      "text": "I am the co-founder leading Product & Growth: product strategy, AI-powered workflows and go-to-market growth for YupYup. Hào is the founder leading teaching and content: curriculum, spoken content and the core learning experience."
+    },
+    {
+      "type": "heading",
+      "text": "3. How YupYup works"
+    },
+    {
+      "type": "steps",
+      "items": [
+        [
+          "Look, listen, then speak",
+          "Every story card pairs a warm gouache illustration with a natural voiceover, so learners connect meaning directly without mental translation."
+        ],
+        [
+          "Make It Mine",
+          "More than half of the sentences are about you: your habits, feelings and everyday moments."
+        ],
+        [
+          "Easy · Normal · Hard",
+          "Three gentle difficulty modes, with light challenges and companion characters to build a daily habit."
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/assets/yupyup/hero.webp",
+      "alt": "The YupYup home page with the speaking screen from the app",
+      "caption": "YupYup.me: a real screen from the app"
+    },
+    {
+      "type": "heading",
+      "text": "4. What I learned"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Language learning needs small daily habits more than long lessons.",
+        "Learners’ own content (60% is about themselves) holds motivation better than ready-made dialogues.",
+        "A teacher’s method and AI product design have to grow together from day one."
+      ]
+    },
+    {
+      "type": "link",
+      "text": "About YupYup and the founding team",
+      "href": "https://yupyup.me/about/"
+    }
+  ]
+}

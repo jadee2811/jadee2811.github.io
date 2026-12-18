@@ -23,6 +23,12 @@
     "label": "Dự án",
     "image": "assets/og/page-work.jpg"
   },
+  "/work/yupyup": {
+    "title": "YupYup: ứng dụng luyện nói tiếng Anh | Jade",
+    "description": "Ứng dụng luyện nói tiếng Anh qua giọng nói và tranh vẽ, Jade đồng sáng lập cùng Hào Phan, phụ trách sản phẩm, hệ thống AI và tăng trưởng.",
+    "label": "YupYup",
+    "image": "assets/og/yupyup.jpg"
+  },
   "/blog": {
     "title": "Blog | Ghi chép thực tế về AI Product | Jade",
     "description": "Ghi chép thực tế về sản phẩm, ứng dụng AI, triển khai và hệ thống vận hành thực tiễn từ Jade, AI Product Owner và Growth Advisor.",
