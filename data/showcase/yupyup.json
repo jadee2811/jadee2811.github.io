@@ -1,0 +1,86 @@
+{
+  "slug": "yupyup",
+  "status": "published",
+  "template": "case-long",
+  "logo": "",
+  "cover": "/assets/yupyup/hero.webp",
+  "title": "YupYup: ứng dụng luyện nói tiếng Anh bằng giọng nói và tranh vẽ",
+  "kind": "company",
+  "sector": "EdTech · AI Learning",
+  "year": "2026–nay",
+  "role": "Đồng sáng lập · Sản phẩm & Tăng trưởng",
+  "client": "YupYup (yupyup.me)",
+  "summary": "Sản phẩm mình đồng sáng lập cùng thầy giáo tiếng Anh Hào Phan: biến phương pháp Make It Mine thành ứng dụng học nghe – nói qua giọng nói, tranh vẽ và câu chuyện của chính người học.",
+  "seoTitle": "YupYup: ứng dụng luyện nói tiếng Anh | Jade đồng sáng lập",
+  "blocks": [
+    {
+      "type": "button",
+      "text": "Học thử YupYup",
+      "href": "https://yupyup.me/"
+    },
+    {
+      "type": "heading",
+      "text": "1. Vì sao YupYup ra đời"
+    },
+    {
+      "type": "paragraph",
+      "text": "YupYup bắt đầu từ lớp học của Hào Phan, một giáo viên tiếng Anh thử nghiệm cách dạy mới qua giọng nói và câu chuyện đời sống, và thấy học sinh tiến bộ rõ rệt. Tụi mình muốn biến phương pháp đó thành sản phẩm để nhiều người dùng được."
+    },
+    {
+      "type": "quote",
+      "text": "Không phải tiếng Anh của sách vở, mà là “YupYup, của mình”: tự trải nghiệm, tự kể, tự sở hữu."
+    },
+    {
+      "type": "heading",
+      "text": "2. Vai trò của mình"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mình là đồng sáng lập phụ trách Sản phẩm & Tăng trưởng: định hướng sản phẩm, kiến trúc hệ thống AI và chiến lược đưa YupYup đến với người học. Hào là founder phụ trách giảng dạy và nội dung: chương trình, bài học và trải nghiệm luyện nói."
+    },
+    {
+      "type": "heading",
+      "text": "3. Cách YupYup hoạt động"
+    },
+    {
+      "type": "steps",
+      "items": [
+        [
+          "Nhìn tranh, nghe rồi nói",
+          "Mỗi thẻ câu chuyện có tranh gouache và giọng đọc tự nhiên, giúp hiểu nghĩa trực tiếp mà không phải dịch qua lại."
+        ],
+        [
+          "Make It Mine",
+          "Hơn nửa số câu là để bạn nói về chính mình: thói quen, sở thích, ngày thường."
+        ],
+        [
+          "Easy · Normal · Hard",
+          "Ba mức độ vừa sức, kèm thử thách nhỏ và nhân vật đồng hành để giữ nhịp học đều đặn."
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/assets/yupyup/hero.webp",
+      "alt": "Trang giới thiệu YupYup với màn hình luyện nói trong app",
+      "caption": "YupYup.me: màn hình thật trong app"
+    },
+    {
+      "type": "heading",
+      "text": "4. Điều mình học được"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Học ngôn ngữ cần thói quen nhỏ mỗi ngày hơn là bài học dài.",
+        "Nội dung của chính người học (60% là chuyện của mình) giữ động lực tốt hơn mẫu câu có sẵn.",
+        "Phương pháp của giáo viên và thiết kế sản phẩm AI phải đi cùng nhau từ đầu."
+      ]
+    },
+    {
+      "type": "link",
+      "text": "Về YupYup và đội ngũ sáng lập",
+      "href": "https://yupyup.me/about/"
+    }
+  ]
+}

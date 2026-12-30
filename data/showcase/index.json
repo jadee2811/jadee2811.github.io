@@ -1,6 +1,15 @@
 {
   "projects": [
     {
+      "slug": "yupyup",
+      "status": "published",
+      "title": "YupYup: ứng dụng luyện nói tiếng Anh bằng giọng nói và tranh vẽ",
+      "kind": "company",
+      "sector": "EdTech",
+      "year": "2026–nay",
+      "summary": "Sản phẩm mình đồng sáng lập cùng thầy giáo tiếng Anh Hào Phan: biến phương pháp Make It Mine thành ứng dụng học nghe – nói qua giọng nói, tranh vẽ và câu chuyện của chính người học."
+    },
+    {
       "slug": "umc",
       "status": "published",
       "title": "UMC: từ trải nghiệm web đến AI và nền tảng marketing y tế",
