@@ -23,6 +23,12 @@
     "label": "Work",
     "image": "assets/og/page-work.jpg"
   },
+  "/work/yupyup": {
+    "title": "YupYup: voice-first English speaking app | Jade",
+    "description": "A voice-first English speaking app co-founded by Jade with teacher Hào Phan, leading product, AI workflows and growth.",
+    "label": "YupYup",
+    "image": "assets/og/yupyup.jpg"
+  },
   "/blog": {
     "title": "Blog | Field Notes on AI Product | Jade",
     "description": "Field notes on product, AI adoption, delivery and practical operating systems from Jade, an AI Product Owner and Growth Advisor.",
